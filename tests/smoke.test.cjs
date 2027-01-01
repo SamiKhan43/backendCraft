@@ -26,7 +26,7 @@ function makeApp() {
     },
   };
   vm.createContext(context);
-  for (const file of ['curriculum.js', 'store.js', 'lessons.js', 'lessons-http.js', 'lessons-api.js']) {
+  for (const file of ['curriculum.js', 'store.js', 'lessons.js', 'lessons-http.js', 'lessons-api.js', 'lesson-markdown.js', 'lessons-os.js', 'topic-library.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
   }
   return context;
@@ -34,14 +34,6 @@ function makeApp() {
 
 function makeLibraryApp() {
   const app = makeApp();
-  for (const file of [
-    'lesson-markdown.js',
-    'lessons-os.js',
-    'studies.js',
-    'topic-library.js',
-  ]) {
-    vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), app, { filename: file });
-  }
   vm.runInContext(`build();
     globalThis.INFO = Array(22).fill('Technical domain description.');
     globalThis.esc = value => String(value ?? '').replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';');
@@ -49,17 +41,21 @@ function makeLibraryApp() {
   return app;
 }
 
-test('curriculum builds 22 domains and stable concept identifiers', () => {
+test('curriculum builds the measured domain, topic, and concept inventory', () => {
   const app = makeApp();
   vm.runInContext('build()', app);
   const result = vm.runInContext(`({
     domains: CUR.length,
+    topicGroups: CUR.reduce((n, d) => n + topics(d).length, 0),
+    conceptEntries: CUR.reduce((n, d) => n + d.subs.length, 0),
     concepts: ids().length,
     uniqueIds: new Set(ids()).size,
     hasRuntimeTrack: CUR.some(d => d.name.includes('Language') && d.subs.some(s => s.topic === 'Runtime'))
   })`, app);
   assert.equal(result.domains, 22);
-  assert.ok(result.concepts > 400);
+  assert.equal(result.topicGroups, 129);
+  assert.equal(result.conceptEntries, 554);
+  assert.equal(result.concepts, 554);
   assert.equal(result.uniqueIds, result.concepts);
   assert.equal(result.hasRuntimeTrack, true);
 });
@@ -73,11 +69,33 @@ test('written lessons are registered and expose assessment prompts', () => {
     hasExercise: !!LESSONS['Transactions/ACID'].ex,
     hasQuestion: !!LESSONS['Transactions/ACID'].q.length
   })`, app);
-  assert.equal(result.count, 33);
+  assert.equal(result.count, 64);
   assert.equal(result.hasTransactions, true);
   assert.equal(result.hasIsolation, true);
   assert.equal(result.hasExercise, true);
   assert.equal(result.hasQuestion, true);
+});
+
+test('all registered lessons map uniquely to the curriculum and match the measured formats', () => {
+  const app = makeApp();
+  const result = JSON.parse(vm.runInContext(`build(); JSON.stringify((() => {
+    const entries = Object.entries(LESSONS);
+    const keys = entries.map(([key]) => key);
+    return {
+      count: entries.length,
+      deep: entries.filter(([, lesson]) => !!lesson.deep).length,
+      full: entries.filter(([, lesson]) => !!lesson.full).length,
+      compact: entries.filter(([, lesson]) => !lesson.deep && !lesson.full).length,
+      unwritten: ids().filter(id => !LESSONS[ALL[id].topic + '/' + ALL[id].name]).length,
+      mismatches: keys.filter(key => ids().filter(id => id.endsWith('/' + key)).length !== 1)
+    };
+  })())`, app));
+  assert.equal(result.count, 64);
+  assert.equal(result.deep, 31);
+  assert.equal(result.full, 23);
+  assert.equal(result.compact, 10);
+  assert.equal(result.unwritten, 490);
+  assert.deepEqual(result.mismatches, []);
 });
 
 test('API contract lessons use exact concept keys, 14 parts, quizzes, and linked references', () => {
@@ -183,6 +201,29 @@ test('full lessons have all 14 parts and a quiz', () => {
   const app = makeApp();
   const bad = vm.runInContext(`build(); Object.entries(LESSONS).filter(([k,l]) => l.full && (l.full.length!==14 || l.full.some(t=>!t.trim()) || !l.quiz.length || !ids().some(i=>i.endsWith(k)))).map(([k])=>k)`, app);
   assert.equal(bad.length, 0);
+});
+
+test('domain 01 has a complete lesson for every concept that renders cleanly', () => {
+  const app = makeApp();
+  app.esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  app.path = id => 'p-' + id;
+  const results = JSON.parse(vm.runInContext(`build(); JSON.stringify(ids().filter(i => i.startsWith('01/')).map(id => {
+    const s = ALL[id], l = LESSONS[s.topic + '/' + s.name];
+    return { id, ok: !!l?.deep, words: l?.deep?.split(/\\s+/).length, quiz: l?.quiz.filter(q => q[0] && q[1]).length,
+      refs: l?.refs.filter(r => /^https:/.test(r[1])).length, html: l ? deepLesson(l, s.d.n) : '' };
+  }))`, app));
+  assert.equal(results.length, 31);
+  for (const r of results) {
+    assert.ok(r.ok && r.words > 300 && r.quiz >= 2 && r.refs >= 2, r.id);
+    assert.ok(r.html.includes('data-study'), r.id);
+    const prose = r.html.replace(/<pre>[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>/g, '');
+    assert.doesNotMatch(prose, /\[\[|\*\*|```/, `unrendered markup in ${r.id}`);
+  }
+});
+
+test('lessons-os.js matches the Markdown sources', () => {
+  const { generate } = require('../tools/build-lessons.cjs');
+  assert.equal(fs.readFileSync(path.join(root, 'lessons-os.js'), 'utf8'), generate());
 });
 
 test('library discovery leads with authored questions and searches into mapped concepts', () => {
