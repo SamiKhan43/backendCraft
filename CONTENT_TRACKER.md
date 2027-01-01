@@ -1,0 +1,611 @@
+# Content tracker
+
+- Domains: 22
+- Topics: 129
+- Concepts: 554
+- Full 14-part lessons: 23
+- Older short lessons to expand: 10
+- Not written: 521
+- Independently reviewed: 3
+
+Next: Contracts versioning and backward compatibility, then request-safety and asynchronous API lessons.
+
+## Concepts by domain
+
+### 01 Computing and OS foundations
+- [ ] Processes and threads: process lifecycle
+- [ ] Processes and threads: scheduling
+- [ ] Processes and threads: context switching
+- [ ] Processes and threads: signals
+- [ ] Processes and threads: inter-process communication
+- [ ] Memory: stack and heap
+- [ ] Memory: virtual memory
+- [ ] Memory: paging and page cache
+- [ ] Memory: allocation
+- [ ] Memory: leaks and OOM behavior
+- [ ] I/O: blocking and non-blocking
+- [ ] I/O: epoll, kqueue, io_uring
+- [ ] I/O: buffering
+- [ ] I/O: fsync and durability
+- [ ] I/O: file descriptors
+- [ ] Concurrency: mutexes and semaphores
+- [ ] Concurrency: atomics
+- [ ] Concurrency: memory models
+- [ ] Concurrency: deadlocks and livelocks
+- [ ] Concurrency: race conditions
+- [ ] Concurrency: lock-free structures
+- [ ] Data structures in practice: hash tables
+- [ ] Data structures in practice: trees and tries
+- [ ] Data structures in practice: heaps and queues
+- [ ] Data structures in practice: probabilistic structures
+- [ ] Data structures in practice: complexity analysis
+- [ ] Linux tooling: shell
+- [ ] Linux tooling: process inspection
+- [ ] Linux tooling: network inspection
+- [ ] Linux tooling: syscall tracing
+- [ ] Linux tooling: resource limits
+
+### 02 Networking and protocols
+- [ ] Network fundamentals: IP and subnetting
+- [ ] Network fundamentals: routing
+- [ ] Network fundamentals: NAT
+- [ ] Network fundamentals: firewalls
+- [ ] Transport: TCP handshake and teardown
+- [ ] Transport: flow and congestion control
+- [ ] Transport: UDP
+- [ ] Transport: QUIC
+- [ ] Transport: sockets and keep-alive
+- [ ] Name resolution: DNS records
+- [ ] Name resolution: resolution and TTLs
+- [ ] Name resolution: DNS load balancing
+- [ ] Name resolution: service discovery
+- [x] HTTP: methods and status codes
+- [x] HTTP: headers
+- [x] HTTP: caching semantics
+- [x] HTTP: HTTP/1.1
+- [x] HTTP: HTTP/2
+- [x] HTTP: HTTP/3
+- [x] HTTP: cookies
+- [x] HTTP: CORS
+- [ ] Transport security: TLS handshake
+- [ ] Transport security: certificates and PKI
+- [ ] Transport security: mTLS
+- [ ] Transport security: certificate rotation
+- [ ] Traffic components: forward and reverse proxies
+- [ ] Traffic components: L4 and L7 load balancing
+- [ ] Traffic components: balancing algorithms
+- [ ] Traffic components: health checks
+- [ ] Traffic components: CDNs
+- [ ] Real-time: long polling
+- [ ] Real-time: server-sent events
+- [ ] Real-time: WebSockets
+- [ ] Real-time: connection scaling
+
+### 03 Language and runtime engineering
+- [ ] Language depth: type system
+- [ ] Language depth: error handling
+- [ ] Language depth: standard library
+- [ ] Language depth: idioms
+- [ ] Runtime: garbage collection
+- [ ] Runtime: memory profiling
+- [ ] Runtime: event loop or scheduler
+- [ ] Runtime: startup behavior
+- [ ] Concurrency models: thread pools
+- [ ] Concurrency models: async/await
+- [ ] Concurrency models: actors
+- [ ] Concurrency models: channels
+- [ ] Concurrency models: backpressure
+- [ ] Concurrency models: cancellation
+- [ ] Dependencies: package management
+- [ ] Dependencies: version pinning
+- [ ] Dependencies: upgrades
+- [ ] Dependencies: build reproducibility
+- [ ] Version control: Git internals
+- [ ] Version control: branching strategies
+- [ ] Version control: history rewriting
+- [ ] Version control: conflict resolution
+
+### 04 API design and communication
+- [x] REST: resource modeling
+- [x] REST: status and error contracts
+- [x] REST: pagination
+- [x] REST: filtering and sorting
+- [x] REST: content negotiation
+- [x] RPC: gRPC
+- [x] RPC: Protocol Buffers
+- [x] RPC: streaming modes
+- [x] RPC: deadlines
+- [x] GraphQL: schema design
+- [x] GraphQL: resolvers
+- [x] GraphQL: N+1 and batching
+- [x] GraphQL: query cost limits
+- [x] Contracts: OpenAPI
+- [x] Contracts: schema validation
+- [ ] Contracts: versioning
+- [ ] Contracts: backward compatibility
+- [ ] Contracts: deprecation
+- [ ] Request safety: idempotency keys (short)
+- [ ] Request safety: timeouts (short)
+- [ ] Request safety: rate limits and quotas (short)
+- [ ] Request safety: conditional requests
+- [ ] Asynchronous APIs: webhooks
+- [ ] Asynchronous APIs: signature verification
+- [ ] Asynchronous APIs: long-running operations
+- [ ] Asynchronous APIs: AsyncAPI
+- [ ] Gateways: API gateway
+- [ ] Gateways: backend for frontend
+- [ ] Gateways: request aggregation
+
+### 05 Application architecture
+- [ ] Code design: modularity
+- [ ] Code design: coupling and cohesion
+- [ ] Code design: dependency injection
+- [ ] Code design: common design patterns
+- [ ] Structural styles: layered
+- [ ] Structural styles: hexagonal
+- [ ] Structural styles: modular monolith
+- [ ] Structural styles: microservices
+- [ ] Structural styles: serverless
+- [ ] Domain modeling: bounded contexts
+- [ ] Domain modeling: aggregates
+- [ ] Domain modeling: domain events
+- [ ] Domain modeling: state machines
+- [ ] Request lifecycle: middleware
+- [ ] Request lifecycle: validation
+- [ ] Request lifecycle: serialization
+- [ ] Request lifecycle: error mapping
+- [ ] Request lifecycle: context propagation
+- [ ] Background work: job queues
+- [ ] Background work: cron and schedulers
+- [ ] Background work: batch jobs
+- [ ] Background work: workflow engines
+- [ ] Common capabilities: configuration
+- [ ] Common capabilities: file uploads and object handling
+- [ ] Common capabilities: email and notifications
+- [ ] Common capabilities: search integration
+- [ ] Common capabilities: multi-tenancy
+- [ ] Common capabilities: internationalization and time zones
+
+### 06 Relational databases
+- [ ] Modeling: normalization
+- [ ] Modeling: denormalization
+- [ ] Modeling: keys and constraints
+- [ ] Modeling: temporal data
+- [ ] Modeling: soft deletes
+- [ ] SQL: joins
+- [ ] SQL: aggregation
+- [ ] SQL: window functions
+- [ ] SQL: CTEs
+- [ ] SQL: upserts
+- [ ] Indexing: B-trees (short)
+- [ ] Indexing: composite and covering indexes
+- [ ] Indexing: partial and expression indexes
+- [ ] Indexing: full-text and inverted indexes
+- [ ] Query performance: execution plans
+- [ ] Query performance: planner statistics
+- [ ] Query performance: slow query analysis
+- [ ] Query performance: N+1 queries
+- [ ] Transactions: ACID (short)
+- [ ] Transactions: isolation levels (short)
+- [ ] Transactions: anomalies (short)
+- [ ] Transactions: MVCC (short)
+- [ ] Transactions: optimistic and pessimistic locking (short)
+- [ ] Transactions: deadlocks (short)
+- [ ] Operations: connection pooling
+- [ ] Operations: online schema migrations
+- [ ] Operations: backups and point-in-time recovery
+- [ ] Operations: vacuum and maintenance
+- [ ] Operations: upgrades
+- [ ] Scaling: read replicas
+- [ ] Scaling: replication lag
+- [ ] Scaling: partitioning
+- [ ] Scaling: sharding
+- [ ] Scaling: failover
+
+### 07 Non-relational and specialized storage
+- [ ] Data models: key-value
+- [ ] Data models: document
+- [ ] Data models: wide-column
+- [ ] Data models: graph
+- [ ] Data models: time-series
+- [ ] Search engines: analyzers
+- [ ] Search engines: relevance scoring
+- [ ] Search engines: index design
+- [ ] Search engines: reindexing
+- [ ] Object and block storage: object stores
+- [ ] Object and block storage: presigned URLs
+- [ ] Object and block storage: lifecycle policies
+- [ ] Object and block storage: block and file storage
+- [ ] Analytical stores: columnar storage
+- [ ] Analytical stores: OLTP and OLAP
+- [ ] Analytical stores: warehouses and lakehouses
+- [ ] Vector stores: embeddings storage
+- [ ] Vector stores: approximate nearest neighbor indexes
+- [ ] Vector stores: hybrid search
+- [ ] Storage engine internals: write-ahead log
+- [ ] Storage engine internals: LSM trees
+- [ ] Storage engine internals: compaction
+- [ ] Storage engine internals: buffer pools
+- [ ] Datastore selection: access pattern modeling
+- [ ] Datastore selection: consistency needs
+- [ ] Datastore selection: operational cost
+
+### 08 Caching
+- [ ] Layers: client
+- [ ] Layers: CDN and edge
+- [ ] Layers: reverse proxy
+- [ ] Layers: in-process
+- [ ] Layers: distributed
+- [ ] Layers: database
+- [ ] Patterns: cache-aside
+- [ ] Patterns: read-through
+- [ ] Patterns: write-through
+- [ ] Patterns: write-behind
+- [ ] Patterns: refresh-ahead
+- [ ] Invalidation: TTLs
+- [ ] Invalidation: explicit purge
+- [ ] Invalidation: event-driven invalidation
+- [ ] Invalidation: versioned keys
+- [ ] Failure modes: stampede
+- [ ] Failure modes: penetration
+- [ ] Failure modes: avalanche
+- [ ] Failure modes: hot keys
+- [ ] Failure modes: stale reads
+- [ ] Cache operations: eviction policies
+- [ ] Cache operations: memory sizing
+- [ ] Cache operations: hit ratio analysis
+- [ ] Cache operations: clustering
+- [ ] Cache operations: persistence
+- [ ] Redis or Valkey: data types
+- [ ] Redis or Valkey: pipelining
+- [ ] Redis or Valkey: scripting
+- [ ] Redis or Valkey: high availability
+
+### 09 Messaging and event streaming
+- [ ] Models: work queues
+- [ ] Models: publish/subscribe
+- [ ] Models: log-based streams
+- [ ] Delivery: at-most-once
+- [ ] Delivery: at-least-once
+- [ ] Delivery: effectively-once
+- [ ] Delivery: acknowledgements
+- [ ] Delivery: ordering
+- [ ] Consumers: consumer groups
+- [ ] Consumers: partitioning
+- [ ] Consumers: rebalancing
+- [ ] Consumers: lag
+- [ ] Consumers: backpressure
+- [ ] Failure handling: retries
+- [ ] Failure handling: dead-letter queues
+- [ ] Failure handling: poison messages
+- [ ] Failure handling: replay
+- [ ] Event design: schemas and registry
+- [ ] Event design: schema evolution
+- [ ] Event design: event notification and state transfer
+- [ ] Patterns: transactional outbox
+- [ ] Patterns: inbox and deduplication
+- [ ] Patterns: change data capture
+- [ ] Patterns: event sourcing
+- [ ] Patterns: CQRS
+- [ ] Brokers: Kafka
+- [ ] Brokers: RabbitMQ
+- [ ] Brokers: NATS
+- [ ] Brokers: managed cloud queues
+
+### 10 Distributed systems
+- [ ] Failure model: partial failure
+- [ ] Failure model: network partitions
+- [ ] Failure model: crash and Byzantine faults
+- [ ] Failure model: gray failure
+- [ ] Time and ordering: clock skew
+- [ ] Time and ordering: logical clocks
+- [ ] Time and ordering: vector clocks
+- [ ] Time and ordering: hybrid logical clocks
+- [ ] Consistency: linearizability
+- [ ] Consistency: sequential and causal
+- [ ] Consistency: eventual
+- [ ] Consistency: session guarantees
+- [ ] Consistency: CAP and PACELC
+- [ ] Replication: single-leader
+- [ ] Replication: multi-leader
+- [ ] Replication: leaderless
+- [ ] Replication: quorums
+- [ ] Replication: conflict resolution
+- [ ] Replication: CRDTs
+- [ ] Partitioning: hash and range
+- [ ] Partitioning: consistent hashing
+- [ ] Partitioning: rebalancing
+- [ ] Partitioning: hot partitions
+- [ ] Consensus: Raft
+- [ ] Consensus: Paxos
+- [ ] Consensus: leader election
+- [ ] Consensus: membership and gossip
+- [ ] Coordination: distributed locks
+- [ ] Coordination: leases
+- [ ] Coordination: fencing tokens
+- [ ] Coordination: coordination services
+- [ ] Distributed transactions: two-phase commit
+- [ ] Distributed transactions: sagas
+- [ ] Distributed transactions: compensation
+- [ ] Distributed transactions: idempotency
+
+### 11 System design and scalability
+- [ ] Requirements: functional and non-functional
+- [ ] Requirements: capacity estimation
+- [ ] Requirements: constraints
+- [ ] Requirements: trade-off records
+- [ ] Scaling: vertical and horizontal
+- [ ] Scaling: statelessness
+- [ ] Scaling: autoscaling
+- [ ] Scaling: data scaling
+- [ ] Traffic management: rate limiting algorithms
+- [ ] Traffic management: load shedding
+- [ ] Traffic management: admission control
+- [ ] Traffic management: queue-based leveling
+- [ ] Service topology: service boundaries
+- [ ] Service topology: synchronous and asynchronous coupling
+- [ ] Service topology: service mesh
+- [ ] Service topology: cell-based design
+- [ ] Global design: multi-region
+- [ ] Global design: active-passive and active-active
+- [ ] Global design: data residency
+- [ ] Global design: edge compute
+- [ ] Reusable building blocks: unique ID generation
+- [ ] Reusable building blocks: counters
+- [ ] Reusable building blocks: feeds and fan-out
+- [ ] Reusable building blocks: geospatial indexing
+- [ ] Reusable building blocks: deduplication
+- [ ] Evolution: strangler migration
+- [ ] Evolution: dual writes and backfills
+- [ ] Evolution: decommissioning
+
+### 12 Reliability and resilience
+- [ ] Targets: SLIs
+- [ ] Targets: SLOs
+- [ ] Targets: SLAs
+- [ ] Targets: error budgets
+- [ ] Resilience patterns: timeouts
+- [ ] Resilience patterns: retries with backoff and jitter
+- [ ] Resilience patterns: circuit breakers
+- [ ] Resilience patterns: bulkheads
+- [ ] Resilience patterns: fallbacks
+- [ ] Resilience patterns: graceful degradation
+- [ ] Availability: redundancy
+- [ ] Availability: failover
+- [ ] Availability: blast radius
+- [ ] Availability: dependency mapping
+- [ ] Recovery: RPO and RTO
+- [ ] Recovery: restore testing
+- [ ] Recovery: disaster recovery strategies
+- [ ] Lifecycle: readiness and liveness
+- [ ] Lifecycle: graceful shutdown
+- [ ] Lifecycle: connection draining
+- [ ] Verification: fault injection
+- [ ] Verification: chaos experiments
+- [ ] Verification: game days
+
+### 13 Authentication and authorization
+- [ ] Credentials: password hashing
+- [ ] Credentials: account recovery
+- [ ] Credentials: MFA
+- [ ] Credentials: passkeys and WebAuthn
+- [ ] Sessions: server-side sessions
+- [ ] Sessions: cookie attributes
+- [ ] Sessions: fixation and hijacking
+- [ ] Sessions: expiry and logout
+- [ ] Tokens: JWT structure
+- [ ] Tokens: signing and key rotation
+- [ ] Tokens: audience and expiry validation
+- [ ] Tokens: refresh token rotation
+- [ ] Tokens: revocation
+- [ ] Tokens: sender-constrained tokens
+- [ ] OAuth: authorization code with PKCE
+- [ ] OAuth: client credentials
+- [ ] OAuth: device flow
+- [ ] OAuth: scopes and consent
+- [ ] OAuth: RFC 9700 practices
+- [ ] Federation: OpenID Connect
+- [ ] Federation: SAML
+- [ ] Federation: single sign-on
+- [ ] Federation: SCIM provisioning
+- [ ] Authorization models: RBAC
+- [ ] Authorization models: ABAC
+- [ ] Authorization models: relationship-based access
+- [ ] Authorization models: policy engines
+- [ ] Authorization models: object-level checks
+- [ ] Authorization models: tenant isolation
+- [ ] Machine identity: API keys
+- [ ] Machine identity: mTLS identity
+- [ ] Machine identity: workload identity
+
+### 14 Security engineering
+- [ ] Web and API risks: broken access control
+- [ ] Web and API risks: injection
+- [ ] Web and API risks: XSS
+- [ ] Web and API risks: CSRF
+- [ ] Web and API risks: SSRF
+- [ ] Web and API risks: unsafe deserialization
+- [ ] Web and API risks: mass assignment
+- [ ] Secure design: threat modeling
+- [ ] Secure design: least privilege
+- [ ] Secure design: defense in depth
+- [ ] Secure design: secure defaults
+- [ ] Secure design: fail-safe error handling
+- [ ] Cryptography: symmetric and asymmetric
+- [ ] Cryptography: hashing and MACs
+- [ ] Cryptography: encryption at rest and in transit
+- [ ] Cryptography: key management
+- [ ] Secrets: vaults
+- [ ] Secrets: rotation
+- [ ] Secrets: leak detection
+- [ ] Supply chain: dependency scanning
+- [ ] Supply chain: SBOMs
+- [ ] Supply chain: artifact signing
+- [ ] Supply chain: build integrity
+- [ ] Defense and detection: WAF
+- [ ] Defense and detection: DDoS protection
+- [ ] Defense and detection: abuse prevention
+- [ ] Defense and detection: audit logs
+- [ ] Defense and detection: security alerting
+- [ ] Data protection: PII classification
+- [ ] Data protection: retention and deletion
+- [ ] Data protection: masking
+- [ ] Data protection: regulatory basics
+
+### 15 Testing and quality
+- [ ] Test levels: unit
+- [ ] Test levels: integration
+- [ ] Test levels: contract
+- [ ] Test levels: end-to-end
+- [ ] Techniques: test doubles
+- [ ] Techniques: property-based testing
+- [ ] Techniques: fuzzing
+- [ ] Techniques: mutation testing
+- [ ] Test environments: ephemeral dependencies
+- [ ] Test environments: test data
+- [ ] Test environments: determinism and flakiness
+- [ ] Non-functional testing: load
+- [ ] Non-functional testing: stress
+- [ ] Non-functional testing: soak
+- [ ] Non-functional testing: security testing
+- [ ] Code quality: code review
+- [ ] Code quality: static analysis
+- [ ] Code quality: refactoring
+- [ ] Code quality: technical debt
+
+### 16 Observability
+- [ ] Logging: structured logs
+- [ ] Logging: correlation IDs
+- [ ] Logging: sampling and retention
+- [ ] Logging: redaction
+- [ ] Metrics: counters, gauges and histograms
+- [ ] Metrics: percentiles
+- [ ] Metrics: cardinality
+- [ ] Metrics: RED and USE
+- [ ] Tracing: context propagation
+- [ ] Tracing: spans
+- [ ] Tracing: sampling strategies
+- [ ] Instrumentation: OpenTelemetry
+- [ ] Instrumentation: collectors and pipelines
+- [ ] Alerting: symptom-based alerts
+- [ ] Alerting: burn-rate alerts
+- [ ] Alerting: noise reduction
+- [ ] Investigation: dashboards
+- [ ] Investigation: error tracking
+- [ ] Investigation: continuous profiling
+- [ ] Investigation: synthetic checks
+
+### 17 Performance engineering
+- [ ] Measurement: latency and throughput
+- [ ] Measurement: tail latency
+- [ ] Measurement: benchmarking
+- [ ] Measurement: Little’s law
+- [ ] Profiling: CPU
+- [ ] Profiling: memory
+- [ ] Profiling: I/O
+- [ ] Profiling: lock contention
+- [ ] Profiling: flame graphs
+- [ ] Optimization: batching
+- [ ] Optimization: pooling
+- [ ] Optimization: compression
+- [ ] Optimization: serialization cost
+- [ ] Optimization: parallelism
+- [ ] Capacity: saturation analysis
+- [ ] Capacity: headroom planning
+- [ ] Capacity: cost per request
+
+### 18 Infrastructure and cloud
+- [ ] Containers: images and layers
+- [ ] Containers: namespaces and cgroups
+- [ ] Containers: image hardening
+- [ ] Containers: registries
+- [ ] Kubernetes: workloads
+- [ ] Kubernetes: services and ingress
+- [ ] Kubernetes: configuration and secrets
+- [ ] Kubernetes: requests and limits
+- [ ] Kubernetes: probes
+- [ ] Kubernetes: autoscaling
+- [ ] Kubernetes: RBAC
+- [ ] Kubernetes: operators
+- [ ] Cloud primitives: compute
+- [ ] Cloud primitives: VPC networking
+- [ ] Cloud primitives: managed data services
+- [ ] Cloud primitives: IAM
+- [ ] Serverless: functions
+- [ ] Serverless: cold starts
+- [ ] Serverless: limits
+- [ ] Serverless: event triggers
+- [ ] Infrastructure as code: Terraform or OpenTofu
+- [ ] Infrastructure as code: state management
+- [ ] Infrastructure as code: drift
+- [ ] Infrastructure as code: modules
+- [ ] Infrastructure as code: policy checks
+- [ ] Cost: cost attribution
+- [ ] Cost: rightsizing
+- [ ] Cost: egress and storage costs
+
+### 19 Delivery and release
+- [ ] CI: build pipelines
+- [ ] CI: test gating
+- [ ] CI: caching
+- [ ] CI: artifacts
+- [ ] CD: environment promotion
+- [ ] CD: GitOps
+- [ ] CD: approvals
+- [ ] Release strategies: rolling
+- [ ] Release strategies: blue-green
+- [ ] Release strategies: canary
+- [ ] Release strategies: feature flags
+- [ ] Release strategies: shadow traffic
+- [ ] Release safety: rollback and roll-forward
+- [ ] Release safety: expand and contract migrations
+- [ ] Release safety: progressive delivery
+
+### 20 Operations and engineering practice
+- [ ] Incidents: on-call
+- [ ] Incidents: triage
+- [ ] Incidents: mitigation
+- [ ] Incidents: communication
+- [ ] Incidents: postmortems
+- [ ] Operational readiness: runbooks
+- [ ] Operational readiness: production readiness review
+- [ ] Operational readiness: ownership
+- [ ] Operational readiness: toil reduction
+- [ ] Documentation: design documents
+- [ ] Documentation: decision records
+- [ ] Documentation: API documentation
+- [ ] Collaboration: estimation
+- [ ] Collaboration: scoping
+- [ ] Collaboration: technical trade-off communication
+- [ ] Collaboration: mentoring
+
+### 21 Data engineering for backends
+- [ ] Pipelines: ETL and ELT
+- [ ] Pipelines: batch processing
+- [ ] Pipelines: orchestration
+- [ ] Stream processing: windows
+- [ ] Stream processing: watermarks
+- [ ] Stream processing: stateful processing
+- [ ] Stream processing: late data
+- [ ] Data quality: data contracts
+- [ ] Data quality: validation
+- [ ] Data quality: lineage
+- [ ] Data quality: reconciliation
+
+### 22 AI and LLM integration
+- [ ] Model APIs: streaming responses
+- [ ] Model APIs: structured output
+- [ ] Model APIs: tool calling
+- [ ] Model APIs: token and cost budgets
+- [ ] Retrieval: chunking
+- [ ] Retrieval: embedding pipelines
+- [ ] Retrieval: reranking
+- [ ] Retrieval: permission-aware retrieval
+- [ ] Production concerns: evaluation
+- [ ] Production concerns: guardrails
+- [ ] Production concerns: prompt injection defense
+- [ ] Production concerns: fallbacks
+- [ ] Production concerns: tracing model calls
+- [ ] Agent systems: tool protocols such as MCP
+- [ ] Agent systems: durable execution
+- [ ] Agent systems: sandboxing
