@@ -32,3 +32,7 @@
 ## Continuation point
 
 Next coherent batch: Contracts versioning and backward compatibility, then request-safety and asynchronous API topics. Start with `Contracts/versioning`, preserve the same registry key and full-lesson format.
+
+## 2027-01-01: domain 01
+
+Added 31 lessons, a Markdown lesson format and its build script. Registry: 64 lessons. Unwritten concepts: 490. Next: independent technical review of domain 01.

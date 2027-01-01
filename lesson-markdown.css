@@ -1,0 +1,8 @@
+.doc.deep h3 { margin: 24px 0 8px; font-size: 16px; }
+.doc.deep .md-table { overflow-x: auto; margin: 16px 0; }
+.doc.deep .md-table table { min-width: 420px; width: 100%; border-collapse: collapse; }
+.doc.deep .md-table :is(th, td) { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc.deep .callout { margin: 18px 0; padding: 12px 16px; border-left: 3px solid #638cff; background: rgba(99, 140, 255, .09); border-radius: 0 8px 8px 0; }
+.doc.deep pre code { padding: 0; background: none; color: inherit; }
+.doc.deep li { margin-bottom: 6px; }
+body #main .doc.deep code:not(pre code) { color: inherit; background: rgba(99, 140, 255, .18); }

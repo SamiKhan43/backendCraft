@@ -7,20 +7,21 @@ This document reports the content present in the repository at the time of the c
 - Curriculum domains: **22**
 - Concept entries: **554**
 - Topic groups: **129**
-- Authored lesson entries: **33**
+- Authored lesson entries: **64**
 - Authored lesson coverage: **Transactions**, **HTTP**, **REST**, **RPC**, **GraphQL** and selected request-safety/indexing topics
 
-The authored library now includes the transaction set, HTTP/REST/RPC/GraphQL lessons and short request-safety/indexing lessons. The three newest GraphQL and contract lessons are full 14-part entries with authoritative references. GraphQL query cost limits, Contracts/OpenAPI and Contracts/schema validation have passed independent review and are approved. This is still not complete for the 554-concept curriculum.
+The 64 entries comprise 31 long-form Markdown lessons, 23 full 14-part lessons and 10 older short lessons. The library includes the transaction set, HTTP/REST/RPC/GraphQL lessons, short request-safety/indexing lessons and all 31 Computing and OS foundation concepts. The three GraphQL/contract lessons have passed independent review. The domain 01 Markdown batch is author-checked but not independently reviewed. This is still not complete for the 554-concept curriculum.
 
 The application now exposes these counts in its **Content coverage** navigation page, generated from the actual lesson registry rather than a manually maintained progress percentage.
+
+Domain 01 (Computing and OS foundations) has a lesson for all 31 concepts. Sources are in `content/01-computing-os/`; run `npm run build:lessons` after editing. These lessons have not been independently reviewed.
 
 ## Content gaps
 
 The following curriculum areas currently have topic titles but no comparable authored lesson coverage in this repository:
 
 - Programming language and runtime engineering
-- Operating systems and computer science fundamentals
-- Networking and HTTP
+- Networking beyond the authored HTTP lessons
 - Application architecture
 - Relational data modelling and query performance
 - Redis and caching

@@ -1,5 +1,7 @@
 # Curriculum Review Report
 
+> Historical review snapshot: this report's project-wide inventory and release blockers describe the pre-domain-01 state (33 registered lessons). The current repository contains 64 entries; use `CURRICULUM_INVENTORY.md`, `CONTENT_STATUS.md`, and `CONTENT_TRACKER.md` for current counts. The three independently reviewed API/contract lessons remain approved. Domain 01 was added afterward and is not independently reviewed.
+
 Audit date: 2026-12-31
 Role: Principal Backend Engineer, Technical Editor & Curriculum Auditor
 Scope: independent project-wide review; no Agent 1 lesson content was rewritten
