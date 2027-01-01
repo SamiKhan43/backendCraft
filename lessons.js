@@ -98,3 +98,111 @@ ex:'Create a deadlock in two sessions, then remove it by ordering the locks.'}};
 
 const fix=(n,o)=>Object.assign(TX[n],o);
 const SETUP=`-- Practice setup: run once in an empty practice database
+CREATE TABLE accounts(id int PRIMARY KEY, balance int NOT NULL CHECK (balance >= 0));
+INSERT INTO accounts VALUES (1,100),(2,100);
+CREATE TABLE counters(id int PRIMARY KEY, n int NOT NULL);
+INSERT INTO counters VALUES (1,10);
+CREATE TABLE doctors(name text PRIMARY KEY, on_call boolean NOT NULL);
+INSERT INTO doctors VALUES ('a',true),('b',true);`;
+fix('ACID',{edge:'A CHECK failure aborts the transaction; COMMIT then rolls back. An UPDATE matching no row is not an error, so check the affected row count. Each statement outside BEGIN is its own transaction.',perf:'Each commit normally waits for a WAL flush. Grouping related writes helps; very long transactions hurt.',
+code:`-- psql
+BEGIN;
+UPDATE accounts SET balance = balance - 50 WHERE id = 1;
+UPDATE accounts SET balance = balance - 500 WHERE id = 2;  -- CHECK fails
+COMMIT;  -- reports ROLLBACK
+SELECT * FROM accounts ORDER BY id;  -- both still 100
+
+# psycopg 3: connect with autocommit=True, otherwise this block may only be a savepoint
+with conn.transaction():
+    conn.execute("UPDATE accounts SET balance = balance - 50 WHERE id = 1")`});
+fix('isolation levels',{edge:'A Repeatable Read snapshot starts at the first real statement, not at BEGIN. Serializable protects a rule only if the transactions involved use it. Data read in a Serializable transaction is reliable only once it commits.',perf:'More contention means more retries. Short transactions and suitable indexes reduce false conflicts.',
+code:`# conn = psycopg.connect(DSN, autocommit=True); import random, time, psycopg
+conn.isolation_level = psycopg.IsolationLevel.SERIALIZABLE
+def go_off_call(name):
+    for attempt in range(5):
+        try:
+            with conn.transaction():  # retry reads, decision and write together
+                n = conn.execute("SELECT count(*) FROM doctors WHERE on_call").fetchone()[0]
+                if n > 1:
+                    conn.execute("UPDATE doctors SET on_call=false WHERE name=%s", (name,))
+            return
+        except (psycopg.errors.SerializationFailure, psycopg.errors.DeadlockDetected):
+            time.sleep(random.uniform(0, 0.05 * 2**attempt))
+    raise RuntimeError("still conflicting")`});
+fix('anomalies',{edge:'At Repeatable Read, the lost update below fails with 40001 in the second session instead of silently overwriting. Write skew still succeeds there.',perf:'An atomic UPDATE needs one round trip and holds the row lock briefly.',
+code:`-- Lost update at Read Committed (A and B are two psql sessions)
+A: BEGIN; SELECT n FROM counters WHERE id=1;  -- 10
+B: BEGIN; SELECT n FROM counters WHERE id=1;  -- 10
+A: UPDATE counters SET n=11 WHERE id=1; COMMIT;
+B: UPDATE counters SET n=11 WHERE id=1; COMMIT;  -- one increment lost
+-- Fix: UPDATE counters SET n = n + 1 WHERE id=1;
+
+-- Write skew at Repeatable Read
+A: BEGIN ISOLATION LEVEL REPEATABLE READ; SELECT count(*) FROM doctors WHERE on_call;
+B: BEGIN ISOLATION LEVEL REPEATABLE READ; SELECT count(*) FROM doctors WHERE on_call;
+A: UPDATE doctors SET on_call=false WHERE name='a'; COMMIT;
+B: UPDATE doctors SET on_call=false WHERE name='b'; COMMIT;  -- nobody on call`});
+fix('MVCC',{edge:'Reads and writes do not block each other, but schema changes taking ACCESS EXCLUSIVE do block reads. A nonzero xmax can come from a row lock or a rolled-back change, so it does not prove deletion. Replication slots and prepared transactions can also hold back cleanup.',perf:'Dead row versions cost space and scan time. Plain VACUUM makes space reusable; VACUUM FULL rewrites and locks the table.',
+code:`SELECT xmin, xmax, * FROM accounts WHERE id = 1;
+UPDATE accounts SET balance = balance WHERE id = 1;
+SELECT xmin, * FROM accounts WHERE id = 1;  -- a new xmin
+SELECT pid, state, xact_start FROM pg_stat_activity
+WHERE xact_start IS NOT NULL ORDER BY xact_start;`});
+fix('optimistic and pessimistic locking',{edge:'Row locks do not block a plain SELECT. FOR UPDATE locks existing rows only and cannot stop an insert; use a unique constraint or Serializable. NOWAIT errors instead of waiting.',perf:'Waiting locks limit throughput on popular rows. SKIP LOCKED lets workers claim different jobs.',
+code:`-- Pessimistic: session B waits at FOR UPDATE until A commits
+A: BEGIN; SELECT balance FROM accounts WHERE id=1 FOR UPDATE;
+B: BEGIN; SELECT balance FROM accounts WHERE id=1 FOR UPDATE;  -- waits
+A: UPDATE accounts SET balance=balance-10 WHERE id=1; COMMIT;
+B: COMMIT;
+-- Optimistic
+ALTER TABLE accounts ADD version int NOT NULL DEFAULT 1;
+UPDATE accounts SET balance=90, version=version+1
+WHERE id=1 AND version=1;  -- "UPDATE 0" means conflict`});
+fix('deadlocks',{edge:'Plain UPDATEs can deadlock without any explicit locking. A lock wait that is not a cycle is not detected and can wait indefinitely, so set lock_timeout.',perf:'The check runs only after waiting deadlock_timeout, because it is relatively expensive.',
+code:`A: BEGIN; UPDATE accounts SET balance=balance-1 WHERE id=1;
+B: BEGIN; UPDATE accounts SET balance=balance-1 WHERE id=2;
+A: UPDATE accounts SET balance=balance+1 WHERE id=2;  -- waits
+B: UPDATE accounts SET balance=balance+1 WHERE id=1;  -- cycle: one is aborted
+-- Prevention: each transaction locks in the same order first
+BEGIN; SELECT id FROM accounts WHERE id IN (1,2) ORDER BY id FOR UPDATE;`,
+q2:['A transaction fails with 40P01. What do you retry?',['Only the last statement','The whole transaction','Nothing, ever'],1,'The server rolled the transaction back.']});
+fix('anomalies',{q2:['Which prevents two doctors both going off call?',['Repeatable Read','Serializable','Read Committed'],1,'Serializable detects the dependency; the loser must retry.']});
+addLessons('Transactions',TX);
+function lesson(s){const l=LESSONS[s.topic+'/'+s.name];if(!l)return'<p class="mut">No written lesson yet. Use your own source and record notes below.</p>';
+if(l.full)return fullLesson(l);
+const id=n=>s.d.n+'/'+s.topic+'/'+n,sec=(h,t)=>t?`<h2>${h}</h2><p>${esc(t)}</p>`:'';
+return`<article class="doc"><p class="mut">Before this: ${l.pre.map(p=>link(id(p))+(db.concepts[id(p)]?.studied?' ✓':' (not studied)')).join(', ')||'nothing required'}</p>
+${l.s.map((t,i)=>sec(HEAD[i],t)).join('')}${sec('Edge cases',l.edge)}${sec('Performance',l.perf)}<h2>Examples</h2>${l.plain?'':`<details><summary>Practice tables</summary><pre>${esc(SETUP)}</pre></details>`}<pre>${esc(l.code)}</pre>
+<h2>Check yourself</h2>${[...l.q,...(l.q2?[l.q2]:[])].map(([q,o,a,why])=>`<p>${esc(q)}</p>${o.map((x,i)=>`<details><summary>${esc(x)}</summary><p class="${i==a?'ac':'bad'}">${i==a?'Correct. '+esc(why):'Not correct. Try another.'}</p></details>`).join('')}`).join('')}
+<h2>Exercise</h2><p>${esc(l.ex)} ${l.plain?'':'Use the practice tables and the example above.'}</p><div class="bar"><button data-make="lab">Start this in Engineering Lab</button><button class="pri" data-study>Mark as studied</button></div>
+${l.plain?'':'<h2>In a project</h2><p>Real-Time Leaderboard: apply this when saving a score and its event under concurrent requests.</p>'}
+<h2>References</h2>${l.ref.map(r=>`<p>${href(r.startsWith('http')?r:DOC+r)}</p>`).join('')}</article>`}
+
+const plain=(topic,name,ref,s,edge,perf,code,q,ex)=>addLessons(topic,{[name]:{plain:true,pre:[],ref:[ref],s,edge,perf,code,q:[q],ex}});
+plain('Request safety','idempotency keys','https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/',
+['A client-chosen key that lets a server recognise a retry of the same operation.','A response can be lost after the work succeeded, so a blind retry may charge twice.','The server stores the key with a fingerprint of the request and the result. A repeat returns the stored result.','Key table with a unique constraint, written in the same transaction as the business change.','Payments, order creation, webhook handling.','Safe retries cost storage and an expiry policy.','Two copies arrive together: the unique constraint must pick one winner.','Checking for the key and then inserting in a separate step.','Scope keys per caller, reject a reused key with a different body, and set a retention period.'],
+'If the side effect is in another service, pass an idempotency key to it too.','One indexed lookup per write.',
+`CREATE TABLE idem(caller text, key text, body_hash text NOT NULL, response jsonb, PRIMARY KEY (caller, key));
+BEGIN;
+INSERT INTO idem(caller,key,body_hash) VALUES ('c1','k-42','abc') ON CONFLICT DO NOTHING;
+-- 1 row: do the work and store the response. 0 rows: return the stored one.
+COMMIT;`,['Where should the key be recorded?',['In the same transaction as the change','In a log after responding','Only in the client'],0,'Both commit or neither does.'],'Build a POST /orders handler that is safe to retry.');
+plain('Request safety','timeouts','https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/',
+['A limit on how long you wait for an operation.','Without one, a slow dependency holds threads and connections until your service stalls.','Set separate connect and request limits, and pass the remaining time budget to downstream calls.','Every network boundary: client, gateway, service, database.','HTTP clients, database statements, lock waits.','Too short fails healthy requests; too long lets failures pile up.','A timeout does not tell you whether the work happened.','Using library defaults, which may be unlimited.','Base limits on measured latency, retry only safe operations, and use backoff with jitter.'],
+'Retries at several layers multiply load.','Track how often each timeout fires.',
+`async with asyncio.timeout(2):   # Python 3.11+
+    await client.get(url)`,['A write timed out. What do you know?',['It failed','It succeeded','Either is possible'],2,'The reply, not necessarily the work, was missed.'],'Add timeouts to one outbound call and test it against a slow stub.');
+plain('Request safety','rate limits and quotas','https://www.rfc-editor.org/rfc/rfc6585',
+['A cap on how many requests a caller may make in a period.','It protects capacity and stops one caller starving others.','A token bucket refills at a steady rate and allows bursts up to its size. Excess requests get 429, optionally with Retry-After.','At the gateway or in middleware, with shared state when there are several instances.','Public APIs, login attempts, expensive endpoints.','Local counters are fast but inexact across instances.','If the limiter store is down, you must choose to allow or reject.','Limiting only by IP address.','Choose the caller identity deliberately and tell clients when to retry.'],
+'Fixed windows allow a double burst at the boundary.','Keep the check to one atomic operation.',
+`def allow(b, now, rate=5, size=10):
+    b['tokens'] = min(size, b['tokens'] + (now - b['at']) * rate); b['at'] = now
+    if b['tokens'] < 1: return False
+    b['tokens'] -= 1; return True`,['Which status means too many requests?',['403','429','503'],1,'RFC 6585 defines 429.'],'Implement a token bucket with tests for bursts and refill.');
+plain('Indexing','B-trees','https://www.postgresql.org/docs/18/btree.html',
+['A balanced, sorted tree and the default PostgreSQL index type.','It finds matching rows without reading the whole table.','Searches descend from the root to a leaf; linked leaves support range scans.','A separate structure that points to table rows.','Equality, ranges and ordering on columns such as ids and timestamps.','Faster reads cost extra storage and slower writes.','Updates and deletes can leave bloat.','Indexing every column, or expecting an index to help when most rows match.','Index for real queries and confirm with EXPLAIN.'],
+'A leading wildcard such as LIKE \'%abc\' cannot use an ordinary B-tree search.','Lookups grow with tree height, which rises slowly.',
+`CREATE TABLE events(id bigserial PRIMARY KEY, user_id int, at timestamptz DEFAULT now());
+INSERT INTO events(user_id) SELECT g % 1000 FROM generate_series(1,100000) g;
+CREATE INDEX ON events(user_id, at);
+EXPLAIN ANALYZE SELECT * FROM events WHERE user_id = 7 ORDER BY at;`,['What does an index make slower?',['Writes','Primary key lookups','Range reads'],0,'Each affected index must be maintained.'],'Compare the query plan before and after adding an index.');
