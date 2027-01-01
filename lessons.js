@@ -170,6 +170,7 @@ fix('anomalies',{q2:['Which prevents two doctors both going off call?',['Repeata
 addLessons('Transactions',TX);
 function lesson(s){const l=LESSONS[s.topic+'/'+s.name];if(!l)return'<p class="mut">No written lesson yet. Use your own source and record notes below.</p>';
 if(l.full)return fullLesson(l);
+if(l.deep)return deepLesson(l,s.d.n);
 const id=n=>s.d.n+'/'+s.topic+'/'+n,sec=(h,t)=>t?`<h2>${h}</h2><p>${esc(t)}</p>`:'';
 return`<article class="doc"><p class="mut">Before this: ${l.pre.map(p=>link(id(p))+(db.concepts[id(p)]?.studied?' ✓':' (not studied)')).join(', ')||'nothing required'}</p>
 ${l.s.map((t,i)=>sec(HEAD[i],t)).join('')}${sec('Edge cases',l.edge)}${sec('Performance',l.perf)}<h2>Examples</h2>${l.plain?'':`<details><summary>Practice tables</summary><pre>${esc(SETUP)}</pre></details>`}<pre>${esc(l.code)}</pre>
