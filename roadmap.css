@@ -20,4 +20,4 @@ html[data-theme] body #main[data-page=roadmap]{padding:0 0 56px;max-width:none;b
 #main .rm-concepts button{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink)}
 #main .rm .an-s .an-rows li{grid-template-columns:1fr 1fr}
 @media(max-width:600px){#main .rm .rm-full{padding-block:48px}#main .rm-node{width:calc(50% - 6px);padding:12px;align-content:start}#main .rm-node>.ic{display:none}#main .rm-tier{gap:12px}#main .rm-graph{gap:40px}}
-@media(max-width:600px){html[data-theme] body:not(.drawer) #nav a{font-size:10.5px;padding-inline:0;min-width:0;letter-spacing:-.02em}html[data-theme] body:not(.drawer) #nav a span{font-size:10.5px}}
+@media(max-width:600px){}
