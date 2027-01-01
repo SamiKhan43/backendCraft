@@ -60,3 +60,26 @@ html[data-theme] body.home-page #main > .landing { max-width:none !important; wi
 html[data-theme] body.home-page #shell, html[data-theme] body.home-page #main { width:100% !important; max-width:none !important; margin:0 !important; }
 html[data-theme] body.home-page .landing > * { max-width:none !important; width:100%; margin-inline:0; box-sizing:border-box; }
 html[data-theme] body.home-page .landing > .workspace-promo { width:auto; margin-inline:max(16px,calc((100% - 1200px)/2)); padding-inline:clamp(22px,4vw,56px) !important; }
+@media (max-width:850px) {
+  html[data-theme="dark"] body.home-page .landing-nav {
+    height:auto;
+    min-height:64px;
+    flex-wrap:wrap;
+    padding-block:10px;
+  }
+  html[data-theme="dark"] body.home-page .landing-brand { flex:1 0 100%; }
+  html[data-theme="dark"] body.home-page .landing-nav nav {
+    width:100%;
+    flex:1 0 100%;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+    gap:4px;
+  }
+  html[data-theme="dark"] body.home-page .landing-nav nav a {
+    flex:0 0 auto;
+    padding-inline:10px;
+  }
+}
+@media (max-width:639px) {
+  html[data-theme="dark"] body.home-page .landing-nav nav .landing-nav-cta { flex:1 0 100%; }
+}
