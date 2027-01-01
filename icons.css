@@ -1,0 +1,9 @@
+/* Tile and glyph sizes are fixed so every icon reads at the same weight. */
+#main .ic,.domnav .ic{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;margin:0;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-style:normal;vertical-align:middle}
+#main .ic svg,.domnav .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#main .ic.dom,.domnav .ic.dom{color:var(--accent)}
+#main .ic.on{color:var(--teal);border-color:var(--teal)}
+#main .ic.sm,.domnav .ic.sm{width:28px;height:28px;margin-right:8px}
+#main .ic.sm svg,.domnav .ic.sm svg{width:16px;height:16px}
+#main h1>.ic,#main h2>.ic{margin-right:12px}
+#main .domain header>.ic{margin-bottom:16px}
