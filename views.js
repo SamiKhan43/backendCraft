@@ -100,3 +100,30 @@ const group=(title,a)=>a.length?`<h2>${title} (${a.length})</h2><div class="list
 const hist=db.events.filter(e=>e.type=='revision'||e.type=='assessment').slice(-20).reverse();
 return`<h1>Revision</h1>${group('Overdue',l.filter(i=>when(i)<t))}${group('Due today',l.filter(i=>when(i)==t||!when(i)))}${group('Upcoming',l.filter(i=>when(i)>t))}${l.length?'':'<p class="mut">Nothing is scheduled. Studying or assessing a concept schedules it.</p>'}<h2>History and outcomes</h2>${table(['Date','Concept','Outcome'],hist.map(e=>{const a=db.assess.find(x=>x.id==e.aid);return`<tr><td class="n">${e.date}</td><td>${link(e.ref)}</td><td>${a?RES[a.result]:esc(e.text||'Reviewed')}</td></tr>`}),'No reviews yet.')}`};
 V.curriculum=()=>{const body=curriculumBody();if(!dom)return body;return`<div class="explore"><aside class="domnav">${CUR.map(d=>`<button class="row ${d.n==dom?'on':''}" data-dom="${d.n}">${domainIcon(d,'sm')}<span class="grow">${esc(d.name)}</span></button>`).join('')}</aside><div>${body}</div></div>`};
+V.content=()=>{
+const written=Object.values(ALL).filter(s=>LESSONS[s.topic+'/'+s.name]);
+const rows=CUR.map(d=>{
+ const concepts=d.subs.length;
+ const lessons=d.subs.filter(s=>!!LESSONS[s.topic+'/'+s.name]);
+ return `<tr><td>${esc(d.name)}</td><td class="n">${concepts}</td><td class="n">${lessons.length}</td><td>${lessons.length?'<span class="pill ac">Authored content exists</span>':'<span class="pill">Topic map only</span>'}</td></tr>`;
+});
+return `<h1>Curriculum content</h1>
+<p class="desc">A transparent inventory of written lessons. A concept title is not counted as a completed lesson.</p>
+<div class="stats">
+ <div><span class="mut">Domains</span><b>${CUR.length}</b></div>
+ <div><span class="mut">Concept entries</span><b>${ids().length}</b></div>
+ <div><span class="mut">Topic groups</span><b>${CUR.reduce((n,d)=>n+topics(d).length,0)}</b></div>
+ <div><span class="mut">Written lessons</span><b>${written.length}</b></div>
+</div>
+<h2>Authored lesson registry</h2>
+${written.length?`<div class="list">${written.map(s=>`<a class="row" href="#${path(s.id)}"><span class="grow">${esc(s.name)}<small>${esc(s.d.name)} / ${esc(s.topic)}</small></span><span class="pill ac">Lesson</span></a>`).join('')}</div>`:'<p class="mut">No authored lessons are registered yet.</p>'}
+<h2>Coverage by domain</h2>
+${table(['Domain','Concept entries','Written lessons','Content status'],rows)}
+<p class="mut">Coverage is based on entries registered in <code>lessons.js</code>. This page does not infer lesson completeness from topic titles or learner activity.</p>`;
+};
+function records(k){const r=db.records[k]?.find(x=>x.id==edit);if(!['adr','journal'].includes(k)||!edit)return recordForm(k);
+const side=`<aside class="doclist list">${db.records[k].map(x=>`<a class="row ${x.id==edit?'on':''}" href="#${k}" data-edit="${esc(x.id)}"><span class="grow">${esc(x.title)}<small>${esc(x.updated)}</small></span></a>`).join('')}</aside>`;
+if(!r||!reading)return`<div class="three">${side}<div>${recordForm(k)}</div></div>`;
+const meta=['Review status','Category','Linked concept'],fields=M[k][2].map(f=>f.split('|')[0]).filter(f=>!meta.includes(f)&&r[f]);
+return`<div class="three">${side}<article class="doc"><h1>${esc(r.title)}</h1>${fields.map(f=>`<h2>${f}</h2><p class="pre">${esc(r[f])}</p>`).join('')||'<p class="mut">Nothing written yet.</p>'}</article><aside class="meta">${meta.filter(f=>r[f]).map(f=>`<p><span class="mut">${f}</span><br>${f=='Linked concept'&&ALL[r[f]]?link(r[f]):esc(r[f])}</p>`).join('')}<p><span class="mut">Updated</span><br>${r.updated}</p><div class="bar"><button class="pri" data-write>Edit</button><button data-back>All entries</button><button class="bad" data-del>Delete</button></div></aside></div>`}
+function searchIndex(){return[...Object.entries(PAGES).map(([k,v])=>({n:v[0],h:'Page',to:k})),...Object.entries(db.records).flatMap(([k,l])=>l.map(r=>({n:r.title,h:PAGES[k][0],to:k+'-'+r.id}))),...ids().map(i=>({n:name(i),h:ALL[i].d.name+' / '+ALL[i].topic,to:path(i)}))]}
