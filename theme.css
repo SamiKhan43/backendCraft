@@ -1,0 +1,81 @@
+/* Dark design system. Loaded after styles.css. */
+:root, :root[data-theme] {
+  color-scheme: dark;
+  --bg:#090b12; --surface:#141a27; --surface-soft:#101522; --surface-tint:#161c2b;
+  --ink:#f1f3f9; --muted:#929bb0; --faint:#929bb0; --line:rgb(255 255 255/.08); --line-strong:rgb(255 255 255/.16);
+  --accent:#86a6ff; --accent-hover:#b2c6ff; --accent-soft:rgb(99 140 255/.15); --teal:#65c9b7; --nav:#0c0f18; --nav-muted:#929bb0;
+  --sans:"Manrope",system-ui,sans-serif; --display:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --shadow-sm:0 1px 2px rgb(0 0 0/.4); --shadow-md:0 24px 60px rgb(0 0 0/.38);
+}
+.theme-toggle, .appearance-setting { display:none !important; }
+html[data-theme] body :is(h1,h2,h3,h4,p,a,span,b,small,em,strong,li,button,label,div,input,select,textarea,summary) { font-family:var(--sans); }
+html[data-theme] body :is(code,pre,kbd,.mono,.brand-mark,.request-chip *,.system-topline *) { font-family:var(--mono); }
+html[data-theme] body :is(h1,h2,h3) { color:var(--ink); font-weight:600; letter-spacing:-.025em; }
+
+html[data-theme] body, html[data-theme] #shell { background:var(--bg); color:var(--ink); }
+html[data-theme] #nav { background:var(--nav); border-right:1px solid var(--line); }
+html[data-theme] #nav a.on { background:var(--accent-soft); color:#fff; box-shadow:inset 2px 0 var(--accent); }
+html[data-theme] #hdr { background:rgb(9 11 18/.9); border-bottom:1px solid var(--line); }
+html[data-theme] body button.pri, html[data-theme] body.home-page :is(.primary-link,.landing-nav-cta) { background:#638cff !important; border-color:#638cff !important; color:#090b12 !important; font-weight:700; }
+
+/* Homepage */
+html[data-theme] body.home-page #main { padding:0 0 56px; background:url(assets/grain.png), var(--bg) !important; }
+html[data-theme] body.home-page .landing { max-width:none; overflow:hidden; }
+html[data-theme] body.home-page .landing > * { padding-inline:max(22px,calc((100% - 1200px)/2)); }
+html[data-theme] body.home-page .landing-nav { background:rgb(9 11 18/.88); border-bottom:1px solid var(--line); }
+html[data-theme] body.home-page :is(.landing-brand,.landing-nav nav a,.secondary-link) { color:var(--ink); }
+html[data-theme] body.home-page .landing-hero { min-height:min(780px,calc(100vh - 78px)); border:0; background:linear-gradient(90deg,rgb(9 11 18/.88) 20%,rgb(9 11 18/.25) 70%,transparent), linear-gradient(transparent 70%,#090b12), url(assets/ridges.webp) center/cover !important; }
+html[data-theme] body.home-page :is(.landing,.landing-hero)::before, html[data-theme] body.home-page :is(.landing,.landing-hero)::after { display:none !important; }
+html[data-theme] body.home-page .landing-hero h1 { font:600 clamp(42px,5.6vw,80px)/1.04 var(--display); letter-spacing:-.045em; }
+html[data-theme] body.home-page .landing-hero h1 em { color:inherit; font:inherit; }
+html[data-theme] body.home-page :is(.landing-copy>p,.landing-proof span,.landing-note) { color:#b7bfd1; }
+html[data-theme] body.home-page .landing-proof b { color:var(--ink); }
+html[data-theme] body.home-page .secondary-link { background:rgb(20 26 39/.7); border-color:var(--line-strong); }
+html[data-theme] body.home-page .hero-system { background:rgb(16 21 34/.84); border:1px solid var(--line-strong); border-radius:18px; box-shadow:var(--shadow-md); backdrop-filter:blur(16px); }
+html[data-theme] body.home-page :is(.system-topline,.system-foot,.request-chip) { background:transparent; color:var(--ink); border-color:var(--line); }
+html[data-theme] body.home-page .system-layer { background:transparent; border-width:0 0 1px; border-color:var(--line); border-radius:0; box-shadow:none; color:var(--ink); }
+html[data-theme] body.home-page :is(.system-layer em,.request-status,.system-foot) { color:var(--muted); }
+
+/* Each section has its own composition and light */
+html[data-theme] body.home-page :is(.value-band,.landing-section,.method-section,.engineering-section,.capability-strip,.honesty-section) { background:transparent; border-color:var(--line); }
+html[data-theme] body.home-page .value-band > * { background:transparent; border-color:var(--line); }
+html[data-theme] body.home-page .landing-section { background:url(assets/contours.svg) 0 0/960px !important; }
+html[data-theme] body.home-page .method-section { background:radial-gradient(60% 80% at 0 30%,rgb(101 201 183/.08),transparent 70%), #101522 !important; }
+html[data-theme] body.home-page .engineering-section { background:linear-gradient(rgb(9 11 18/.93),rgb(9 11 18/.8)), url(assets/ridges.webp) left bottom/cover !important; }
+html[data-theme] body.home-page .domain-tile { background:transparent; border-width:1px 0 0; border-color:var(--line-strong); border-radius:0; box-shadow:none; color:var(--ink); transition:background-color .2s,border-color .2s; }
+html[data-theme] body.home-page .domain-tile:hover { background:var(--accent-soft); border-color:var(--accent); }
+html[data-theme] body.home-page .workspace-promo { background:linear-gradient(120deg,#161c2b,#101522); border:1px solid var(--line); border-radius:20px; margin-inline:max(16px,calc((100% - 1200px)/2)); padding-inline:clamp(22px,4vw,56px); }
+html[data-theme] body.home-page .workspace-promo::before { display:none !important; }
+html[data-theme] body.home-page :is(.workspace-list,.workspace-list>*,.honesty-stat) { background:transparent; border-color:var(--line); color:var(--ink); }
+html[data-theme] body.home-page main :is(.section-heading,.method-heading,.method-steps,.capability-strip,.workspace-promo,.honesty-section) :is(p,small,li,span) { color:var(--muted); }
+
+@media (max-width:800px) {
+  html[data-theme] body.home-page .landing-hero { min-height:0; background:linear-gradient(rgb(9 11 18/.55),rgb(9 11 18/.8) 55%,#090b12), url(assets/ridges-mobile.webp) center top/cover !important; }
+  html[data-theme] body.home-page .hero-system { backdrop-filter:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body.home-page .landing-copy, body.home-page .hero-system { animation:rise .7s ease-out both; }
+  body.home-page .hero-system { animation-delay:.12s; }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } }
+}
+html[data-theme] body.home-page main .landing :is(h2,h3,h2 span) { font-family:var(--display) !important; letter-spacing:-.03em; }
+html[data-theme] body.home-page main .landing :is(.domain-tile,.curriculum-footnote,.capability-strip>*,.workspace-list>*) { background:transparent !important; }
+html[data-theme] body.home-page main .landing .domain-tile:hover { background:var(--accent-soft) !important; }
+html[data-theme] body.home-page .method-section::after { display:none !important; }
+html[data-theme] body.home-page .landing-hero { background:linear-gradient(90deg,rgb(9 11 18/.8) 20%,transparent 65%), linear-gradient(transparent 80%,#090b12), url(assets/ridges.webp) center bottom/cover !important; }
+html[data-theme] #nav { background:var(--nav) !important; }
+html[data-theme] #nav a.on { background:var(--accent-soft) !important; }
+html[data-theme] #nav a.on svg { color:var(--accent) !important; }
+
+/* Backend Craft brand */
+html[data-theme] :is(.brand-mark,.landing .brand-mark) { display:grid; place-items:center; width:32px !important; height:32px !important; padding:0 !important; background:none !important; border:0 !important; }
+.brand-mark svg { width:26px !important; height:26px !important; stroke:none; }
+html[data-theme] body.home-page .craft-progress { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:32px clamp(32px,6vw,96px); padding-block:72px; background:#101522; border-block:1px solid var(--line); }
+html[data-theme] .craft-progress h2 { margin:0 0 8px; font-size:clamp(26px,3vw,36px); }
+html[data-theme] .craft-progress p { color:var(--muted); }
+.craft-progress a { display:inline-flex; align-items:center; min-height:44px; }
+.craft-progress ul { margin:0; padding:0; list-style:none; }
+.craft-progress li { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(60px,1fr) 44px; align-items:center; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
+.craft-progress li > i { height:4px; background:var(--line-strong); }
+.craft-progress li i i { display:block; height:100%; background:#65c9b7; }
+.craft-progress li b { text-align:right; font-weight:600; font-size:13px; }
