@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e4ebed"/>
+      <stop offset=".58" stop-color="#d9e3e6"/>
+      <stop offset="1" stop-color="#cbd9df"/>
+    </linearGradient>
+    <linearGradient id="trace" x1="540" y1="600" x2="1290" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bf755e"/>
+      <stop offset=".48" stop-color="#41667a"/>
+      <stop offset="1" stop-color="#769b8f"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#30495a" stroke-opacity=".075"/>
+      <circle cx="0" cy="0" r="1.2" fill="#30495a" fill-opacity=".12"/>
+    </pattern>
+    <pattern id="micro" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".55" fill="#30495a" fill-opacity=".13"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .07"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="m1 1 5 3-5 3" stroke="#41667a" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1400v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1400v900H0z"/>
+  <path fill="url(#micro)" opacity=".34" d="M0 0h1400v900H0z"/>
+
+  <g stroke="#41667a" stroke-opacity=".17" stroke-width="1.2">
+    <path d="M-50 150C110 60 196 91 267 154s139 73 219 22 161-55 268 6"/>
+    <path d="M-68 181C96 82 195 117 253 179s142 76 235 25 160-49 280 10"/>
+    <path d="M-82 213C76 108 181 147 239 207s152 80 248 30 170-46 300 14"/>
+    <path d="M-94 248C62 137 168 175 224 238s164 84 264 34 180-42 320 17"/>
+    <path d="M-103 285C46 170 153 207 208 273s175 89 278 39 194-38 337 18"/>
+    <path d="M-108 324C33 205 138 240 193 309s186 92 294 43 207-32 352 21"/>
+    <path d="M-110 366C22 244 124 276 179 348s198 95 310 47 219-27 367 23"/>
+    <path d="M-110 410C10 286 110 315 166 390s209 98 327 51 228-21 377 25"/>
+    <path d="M-104 456C-1 331 95 356 152 434s219 99 341 54 239-15 389 27"/>
+    <path d="M-95 504C-12 380 78 400 136 481s229 101 356 57 249-10 395 30"/>
+    <path d="M-83 553C-17 430 61 446 120 529s240 102 371 60 256-4 397 33"/>
+    <path d="M-68 602C-20 482 44 493 105 579s250 101 385 62 260 3 394 37"/>
+  </g>
+
+  <g stroke="#263f52" stroke-opacity=".22" stroke-width="1">
+    <path d="M585 118v666M729 118v666M873 118v666M1017 118v666M1161 118v666M1305 118v666"/>
+    <path d="M540 190h790M540 334h790M540 478h790M540 622h790M540 766h790"/>
+  </g>
+  <path d="M560 638h132c58 0 67-122 126-122h92c61 0 72-179 135-179h80c65 0 67 83 126 83h89" stroke="#dce7e8" stroke-width="16" stroke-linecap="round"/>
+  <path d="M560 638h132c58 0 67-122 126-122h92c61 0 72-179 135-179h80c65 0 67 83 126 83h89" stroke="url(#trace)" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M818 516v123c0 52 47 52 47 102" stroke="#41667a" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 7"/>
+  <path d="M1045 337V214c0-44 44-44 44-83" stroke="#41667a" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 7"/>
+
+  <g fill="#f3f5f1" stroke="#38586b" stroke-width="2">
+    <rect x="574" y="599" width="108" height="76" rx="3" fill="#e1e9e9"/>
+    <rect x="764" y="476" width="111" height="80" rx="3" fill="#e1e9e9"/>
+    <rect x="987" y="296" width="116" height="82" rx="3" fill="#e1e9e9"/>
+    <rect x="1191" y="382" width="115" height="82" rx="3" fill="#e1e9e9"/>
+    <rect x="806" y="710" width="112" height="72" rx="3" fill="#e1e9e9"/>
+    <rect x="1032" y="102" width="105" height="72" rx="3" fill="#e1e9e9"/>
+  </g>
+  <g stroke="#38586b" stroke-opacity=".62" stroke-width="1.4">
+    <path d="M588 617h32m8 0h39M588 628h70M588 642h27m8 0h35M588 655h53"/>
+    <path d="M779 494h38m8 0h35M779 506h72M779 521h31m8 0h36M779 536h57"/>
+    <path d="M1002 315h33m8 0h44M1002 327h78M1002 342h35m8 0h38M1002 357h62"/>
+    <path d="M1206 400h34m8 0h44M1206 412h75M1206 427h31m8 0h40M1206 442h64"/>
+    <path d="M821 728h31m8 0h43M821 741h68M821 755h47m8 0h27"/>
+    <path d="M1047 120h32m8 0h35M1047 133h70M1047 147h44m8 0h26"/>
+  </g>
+  <g fill="#e1e9e9" stroke="#bf755e" stroke-width="2">
+    <circle cx="560" cy="638" r="9"/>
+  </g>
+  <g fill="#e1e9e9" stroke="#41667a" stroke-width="2">
+    <circle cx="818" cy="516" r="9"/>
+    <circle cx="1045" cy="337" r="9"/>
+    <circle cx="1171" cy="420" r="9"/>
+  </g>
+  <g fill="#41667a">
+    <circle cx="560" cy="638" r="3"/>
+    <circle cx="818" cy="516" r="3"/>
+    <circle cx="1045" cy="337" r="3"/>
+    <circle cx="1171" cy="420" r="3"/>
+  </g>
+
+  <g fill="#344f61" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">
+    <text x="576" y="586">01 / INGRESS</text>
+    <text x="765" y="463">02 / HANDLER</text>
+    <text x="989" y="283">03 / COMMIT</text>
+    <text x="1192" y="369">04 / CONSUMER</text>
+    <text x="811" y="697">RETRY / 1 OF 3</text>
+    <text x="1037" y="89">OUTBOX RELAY</text>
+    <text x="580" y="710" fill="#8b675c">TLS → ROUTE</text>
+    <text x="771" y="577">VALIDATE → WRITE</text>
+    <text x="1000" y="398">COMMIT BOUNDARY</text>
+    <text x="1199" y="483">ACK / TRACE</text>
+  </g>
+  <g stroke="#344f61" stroke-opacity=".45" stroke-width="1">
+    <path d="M540 90h58m-58 0v58M1344 730h-58m58 0v-58"/>
+    <path d="M550 810h130M550 804v12m26-8v4m26-8v12m26-8v4m26-8v12m26-8v4"/>
+  </g>
+  <text x="550" y="838" fill="#607587" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2">BACKEND CRAFT / FIELD NOTE 0142 / NOT TO SCALE</text>
+  <path fill="#fff" opacity=".19" filter="url(#grain)" d="M0 0h1400v900H0z"/>
+</svg>
