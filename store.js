@@ -23,3 +23,30 @@ function removeAssessment(id){const a=db.assess.find(x=>x.id==id);if(!a)return;d
 // Additive migration: renames two design stages; nothing is dropped.
 function migrate(){db.records.design.forEach(r=>[['Requirements gathering','Problem statement'],['Trade-off evaluation','Trade-off analysis']].forEach(([a,b])=>[a,a+' status'].forEach((k,i)=>{const n=i?b+' status':b;if(k in r){if(!r[n]||r[n]=='Not started')r[n]=r[k];delete r[k]}})))}
 migrate();
+// Latest and previous result per dimension. Self-evaluations never count as evidence.
+let cache=null,cacheFor=null,cacheLen=-1;const historyOf=id=>{if(cacheFor!==db.assess||cacheLen!=db.assess.length){cache={};cacheFor=db.assess;cacheLen=db.assess.length;db.assess.forEach(a=>(cache[a.cid]||(cache[a.cid]=[])).push(a))}return cache[id]||[]};
+function dims(id){const d={};historyOf(id).filter(a=>a.type!='Self-evaluation').forEach(a=>{d[a.dim]={now:a.result,prev:d[a.dim]?.now}});return d}
+const isWeak=id=>Object.values(dims(id)).some(x=>x.now<2),declining=id=>Object.values(dims(id)).some(x=>x.now<x.prev);
+const isDue=id=>{const c=db.concepts[id];return !!c&&(c.revise||c.next<=today())};
+function importData(x){if(x.app=='bmi-v1'){const n=['','Conceptual','Implemented','Production-ready'];for(const id in x.r)if(x.r[id].l)Object.assign(concept(id),{self:n[x.r[id].l],notes:x.r[id].n||''});db.settings.lang=x.lang||'Generic'}
+else if(valid(x)){checkBackup(x);try{localStorage.setItem(KEY+'-before-import',JSON.stringify(db))}catch(e){}db=x}else throw new Error('Not a backup file');migrate();save()}
+const DIMS=['Conceptual understanding','Internal mechanisms','Practical implementation','Architectural application','Trade-off understanding','Independent problem solving'];
+const TYPES={'Concept explanation':'Explain %s without notes: what it does and how it works.','Technical question':'What goes wrong with %s under load or failure, and how would you detect it?','Architecture scenario':'A service is growing 10×. Where does %s matter, and what would you change?','Implementation challenge':'Build a minimal working example of %s, with a test, without a guide.','Trade-off question':'When would you avoid %s? Name an alternative and what you give up.','Self-evaluation':'How well do you think you know %s?'};
+const RES=['Failed','Partial','Passed'],STAGES=['Problem statement','Functional requirements','Non-functional requirements','Capacity estimation','API design','Database design','High-level architecture','Component design','Bottleneck analysis','Failure scenarios','Scalability','Trade-off analysis','Final review'];
+let CUR=[],ALL={};
+function build(){CUR=[];ALL={};let d,n=0;TAX.replace('@',LANG[db.settings.lang]).split('\n').forEach(l=>{if(l[0]=='#'){CUR.push(d={n:String(++n).padStart(2,'0'),name:l.slice(1),subs:[]});return}const [t,s]=l.split(':');s.split(';').forEach(x=>{const o={id:d.n+'/'+t+'/'+x,name:x,topic:t,d};d.subs.push(o);ALL[o.id]=o})})}
+const ids=()=>Object.keys(ALL),name=id=>ALL[id]?.name||id.split('/').pop();
+// Schema-driven record modules. "Label|a,b,c" is a select; everything else is a text area.
+const M={design:['System design','Title',['Status|Active,Assessed',...STAGES.flatMap(s=>[s,s+' status|Not started,Draft,Done']),'Linked concept','Decisions','Diagram and reference links','Assessment result']],
+adr:['Architecture lab','Decision title',['Review status|Proposed,Accepted,Revisit,Superseded','Problem and context','Requirements','Considered alternatives','Chosen approach','Reasons','Advantages','Disadvantages','Consequences','When to reconsider','Linked concept']],
+lab:['Engineering lab','Name',['Domain|@','Status|Planned,In progress,Done','Concepts involved','Requirements','Technical specifications','Architecture','Database schema','Milestones','Problem','Technical decisions','Performance investigations','Failure scenarios','Retrospective','Testing approach','Repository URL','Technical difficulties','Testing status|None,Partial,Passing','Lessons learned','Independent implementation|Not assessed,Followed a guide,Needed some help,Fully independent','Linked concept']],
+journal:['Journal','Title',['Category|Discovery,Debugging lesson,Architecture mistake,Insight,Database design,API documentation,Debugging investigation,Project experience,Trade-off,Implementation','Linked concept','Entry']]};
+const EX=['Rate Limiter','Distributed Cache','Job Queue','URL Shortener','Connection Pool','Real-time Leaderboard','Notification Service'];
+const topics=d=>[...new Set(d.subs.map(s=>s.topic))];
+const path=id=>{const s=ALL[id];return s?`curriculum-${s.d.n}-${topics(s.d).indexOf(s.topic)}-${s.d.subs.filter(x=>x.topic==s.topic).indexOf(s)}`:'curriculum'};
+function studyConcept(id){const c=concept(id);c.studied=today();schedule(c);log('study',id);save()}
+function saveRecord(kind,id,values){const l=db.records[kind],old=l.find(x=>x.id==id),r={...old,...values,id:old?old.id:uid(),updated:today()};if(!r.title?.trim())return null;
+if(!old){l.push(r);log(M[kind][0].toLowerCase(),r['Linked concept'],r.title)}else l[l.indexOf(old)]=r;save();return r}
+function deleteRecord(kind,id){db.records[kind]=db.records[kind].filter(x=>x.id!=id);save()}
+function setDesignField(id,k,v){const r=db.records.design.find(x=>x.id==id);if(!r)return;if(k.endsWith(' status')&&v=='Done'&&r[k]!='Done')log('design stage',null,r.title+': '+k.slice(0,-7));r[k]=v;r.updated=today();save()}
+function pruneDesigns(keep){const l=db.records.design,n=l.filter(r=>r.id==keep||r.title!='Untitled design'||Object.keys(r).some(k=>!['id','title','updated','at'].includes(k)&&r[k]));if(n.length!=l.length){db.records.design=n;save()}}
