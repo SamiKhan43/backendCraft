@@ -12,3 +12,14 @@ const PRE=Object.fromEntries(`01|Concurrency<Processes and threads,Memory;I/O<Pr
 08|Patterns<Layers;Invalidation<Patterns;Failure modes<Invalidation;Cache operations<Failure modes;Redis or Valkey<Patterns
 09|Delivery<Models;Consumers<Delivery;Failure handling<Consumers;Event design<Models;Patterns<Failure handling,Event design;Brokers<Consumers
 10|Time and ordering<Failure model;Consistency<Time and ordering;Replication<Consistency;Partitioning<Replication;Consensus<Replication;Coordination<Consensus;Distributed transactions<Consensus,09.Patterns
+11|Scaling<Requirements;Traffic management<Scaling;Service topology<Scaling;Global design<Traffic management,10.Replication;Reusable building blocks<Service topology;Evolution<Service topology
+12|Resilience patterns<Targets;Availability<Targets;Recovery<Availability;Verification<Resilience patterns,Recovery
+13|Sessions<Credentials;Tokens<Credentials;OAuth<Tokens;Federation<OAuth;Authorization models<Sessions;Machine identity<Tokens
+14|Secure design<Web and API risks;Secrets<Cryptography;Data protection<Cryptography;Defense and detection<Secure design
+15|Techniques<Test levels;Test environments<Test levels;Non-functional testing<Test environments
+16|Metrics<Logging;Tracing<Logging;Instrumentation<Metrics,Tracing;Alerting<Metrics;Investigation<Instrumentation
+17|Profiling<Measurement;Optimization<Profiling;Capacity<Measurement
+18|Kubernetes<Containers;Serverless<Cloud primitives;Infrastructure as code<Cloud primitives;Cost<Cloud primitives
+19|CD<CI;Release strategies<CD;Release safety<Release strategies
+21|Stream processing<Pipelines;Data quality<Pipelines
+22|Retrieval<Model APIs;Production concerns<Model APIs;Agent systems<Retrieval`.split('\n').flatMap(l=>{const [n,r]=l.split('|');return r.split(';').map(x=>{const [t,p]=x.split('<');return[n+'.'+t,p.split(',').map(q=>/^\d\d\./.test(q)?q:n+'.'+q)]})}));
