@@ -1,0 +1,30 @@
+/* Responsive rules, mobile first. Loaded last. */
+body.home-page #main :is(a,span,b,small,p,i,em,strong), body.home-page #main :is(.landing-note,.eyebrow,.section-kicker,.capability-heading,.system-topline,.request-status,.value-number,.boundary-index,.domain-index),
+#main :is(th,.template-index,.pie-center small) { font-size:max(12px,1em); }
+body.home-page #main :is(.system-topline,.request-chip,.system-layer,.system-foot,.landing-note,.eyebrow,.section-kicker,.capability-heading,.value-number,.boundary-index,.domain-index,.landing-proof,.landing-footer,.curriculum-footnote,.honesty-stat,.capability-strip,.domain-tile) :is(span,b,small,em,i,a), #main :is(.landing-note,.eyebrow,.section-kicker,.capability-heading,.boundary-index,.domain-index,.value-number,.system-topline,.request-status,.template-index,.pie-center,.pie-center small) { font-size:12px !important; }
+
+/* Phones */
+@media (max-width:639px) {
+  html[data-theme] body.home-page .landing-nav { height:auto; flex-wrap:wrap; padding-block:10px; }
+  html[data-theme] body.home-page .landing-nav nav { display:flex; flex-wrap:wrap; width:100%; gap:8px; justify-content:stretch; }
+  html[data-theme] body.home-page .landing-nav nav a { display:flex !important; flex:1 1 40%; min-height:44px; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:8px; font-size:14px; }
+  html[data-theme] body.home-page .landing-nav nav .landing-nav-cta { flex-basis:100%; }
+  body.home-page .landing-nav { position:static !important; }
+  body.home-page .landing-actions > a { width:100%; }
+  html[data-theme] #main :is(input,select,textarea) { font-size:16px; }
+  html[data-theme] body:not(.home-page) main { padding-inline:16px; }
+  .chips, .filters { flex-wrap:wrap !important; overflow:visible !important; }
+}
+
+/* Touch devices and narrow screens: 44px targets */
+@media (max-width:1024px), (pointer:coarse) {
+  body #main :is(button,select,input:not([type=checkbox],[type=radio]),summary), body #hdr :is(button,summary,.iconbtn,.tabs a), body #nav a, body.home-page .landing-nav a, body.home-page .section-heading a { min-height:44px; min-width:44px; }
+  body #hdr .tabs a, body #hdr .iconbtn, body.home-page .landing-nav a, body.home-page .section-heading a { display:inline-flex; align-items:center; justify-content:center; }
+}
+
+/* Drawer (phones and portrait tablets): vertical, scrollable */
+@media (max-width:800px) {
+  html[data-theme] body.drawer #nav { display:flex !important; flex-direction:column; align-items:stretch; justify-content:flex-start; position:fixed; inset:0 auto 0 0; width:min(300px,85vw); height:100dvh; padding:16px 12px; gap:4px; overflow-y:auto; z-index:50; }
+  html[data-theme] body.drawer #nav > a { flex:0 0 auto; flex-direction:row; justify-content:flex-start; width:100%; min-height:48px; gap:12px; font-size:15px; }
+  html[data-theme] body.drawer #nav > a > span { display:inline; font-size:15px; }
+  html[data-theme] body.drawer #nav a.extra { display:flex !important; }
