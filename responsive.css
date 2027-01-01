@@ -28,3 +28,35 @@ body.home-page #main :is(.system-topline,.request-chip,.system-layer,.system-foo
   html[data-theme] body.drawer #nav > a { flex:0 0 auto; flex-direction:row; justify-content:flex-start; width:100%; min-height:48px; gap:12px; font-size:15px; }
   html[data-theme] body.drawer #nav > a > span { display:inline; font-size:15px; }
   html[data-theme] body.drawer #nav a.extra { display:flex !important; }
+  html[data-theme] body.drawer #nav .nav-caption { display:none; }
+}
+
+/* Large screens */
+@media (min-width:1600px) {
+  body:not(.home-page) #main > * { max-width:1360px; margin-inline:auto; }
+}
+#main :is(small,th), #main :is(table,.coverage) :is(span,small,b,a), #main .template-index { font-size:max(12px,1em) !important; }
+@media (max-width:1024px), (pointer:coarse) {
+  body.home-page .landing-nav nav a { display:inline-flex !important; align-items:center; min-height:44px; }
+  body.home-page .landing-nav .landing-brand, body #nav a.brand { display:flex !important; align-items:center; min-height:44px !important; }
+}
+@media (max-width:800px) {
+  body:not(.drawer) #nav a.brand { display:none !important; }
+  body:not(.drawer) #nav a { flex:1 1 0; min-width:0 !important; padding-inline:2px; font-size:12px; overflow-wrap:normal; }
+}
+@media (max-width:1024px) {
+  body #main .domnav { display:flex; flex-direction:column; align-items:stretch; max-height:min(264px,40dvh); overflow:hidden auto; }
+  body #main .domnav .row { flex:0 0 auto; width:100%; min-height:44px; text-align:left; }
+}
+#main [data-page], #main .desc, body:not(.home-page) #main :is(.mut,.mono,td,li span) { font-size:max(12px,1em); }
+/* Homepage spans the window; its content stays within 1200px */
+html[data-theme] body.home-page #main > .landing { max-width:none !important; width:100% !important; margin:0 !important; }
+/* Section tabs get their own row when space is tight */
+@media (max-width:1024px) {
+  html[data-theme] body #hdr { flex-wrap:wrap; height:auto; min-height:60px; padding-block:6px; }
+  html[data-theme] body #hdr .tabs { order:9; flex:1 0 100%; display:flex; flex-wrap:wrap; overflow:visible; }
+  html[data-theme] body #hdr [data-nav] { margin-right:auto; }
+}
+html[data-theme] body.home-page #shell, html[data-theme] body.home-page #main { width:100% !important; max-width:none !important; margin:0 !important; }
+html[data-theme] body.home-page .landing > * { max-width:none !important; width:100%; margin-inline:0; box-sizing:border-box; }
+html[data-theme] body.home-page .landing > .workspace-promo { width:auto; margin-inline:max(16px,calc((100% - 1200px)/2)); padding-inline:clamp(22px,4vw,56px) !important; }
