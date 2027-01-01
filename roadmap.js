@@ -23,3 +23,20 @@ const PRE=Object.fromEntries(`01|Concurrency<Processes and threads,Memory;I/O<Pr
 19|CD<CI;Release strategies<CD;Release safety<Release strategies
 21|Stream processing<Pipelines;Data quality<Pipelines
 22|Retrieval<Model APIs;Production concerns<Model APIs;Agent systems<Retrieval`.split('\n').flatMap(l=>{const [n,r]=l.split('|');return r.split(';').map(x=>{const [t,p]=x.split('<');return[n+'.'+t,p.split(',').map(q=>/^\d\d\./.test(q)?q:n+'.'+q)]})}));
+const rmState=a=>a.every(s=>mastered(s.id))?'done':a.some(s=>db.concepts[s.id]?.studied||historyOf(s.id).length)?'active':'todo';
+const rmWord={done:'Completed',active:'In progress',todo:'Not started'};
+let rmWatch;
+function rmDraw(g){const svg=g.querySelector(':scope>svg'),b=g.getBoundingClientRect(),at={};g.querySelectorAll('[data-k]').forEach(n=>at[n.dataset.k]=n);
+svg.innerHTML=Object.values(at).flatMap(n=>(n.dataset.req||'').split('|').filter(k=>at[k]).map(k=>{const p=at[k].getBoundingClientRect(),q=n.getBoundingClientRect(),x=p.left+p.width/2-b.left,y=p.bottom-b.top,X=q.left+q.width/2-b.left,Y=q.top-b.top,m=(y+Y)/2;return`<path data-a="${esc(k)}" data-b="${esc(n.dataset.k)}" class="${at[k].classList.contains('todo')?'':'on'}" d="M${x} ${y}C${x} ${m} ${X} ${m} ${X} ${Y}"/>`})).join('');
+const light=k=>svg.querySelectorAll('path').forEach(p=>p.classList.toggle('hi',p.dataset.a==k||p.dataset.b==k));
+Object.values(at).forEach(n=>{n.onpointerenter=n.onfocus=()=>light(n.dataset.k);n.onpointerleave=n.onblur=()=>light()})}
+// nodes: {key,req,...}; rows are dependency depth, so every connector runs downwards.
+function rmGraph(nodes,render){const by=Object.fromEntries(nodes.map(n=>[n.key,n])),depth=n=>n.tier??(n.tier=Math.max(0,...n.req.filter(k=>by[k]).map(k=>depth(by[k])+1))),tiers=[];nodes.forEach(n=>(tiers[depth(n)]||(tiers[depth(n)]=[])).push(n));
+return`<div class="rm-graph"><svg aria-hidden="true"></svg>${tiers.map(t=>`<div class="rm-tier">${t.map(render).join('')}</div>`).join('')}</div>`}
+V.roadmap=()=>{
+const [,si,ti]=hashNow().split('-'),list=a=>a.flatMap(n=>{const d=CUR.find(x=>x.n==n);return topics(d).map(t=>({key:n+'.'+t,name:t,d,subs:d.subs.filter(s=>s.topic==t)}))});
+const stages=STAGE.map(([name,ic,doms,req],i)=>{const t=list(doms),subs=t.flatMap(x=>x.subs);return{key:String(i),i,name,ic,req:req.map(String),topics:t,subs,state:rmState(subs),done:subs.filter(s=>mastered(s.id)).length,started:subs.filter(s=>rmState([s])=='active').length}});
+const all=stages.flatMap(s=>s.topics),by=Object.fromEntries(all.map(t=>[t.key,t])),stageOf=k=>stages.find(s=>s.topics.some(t=>t.key==k));
+all.forEach(t=>{t.req=PRE[t.key]||[];t.state=rmState(t.subs)});
+const now=[...db.events].reverse().find(e=>ALL[e.ref]&&!mastered(e.ref))?.ref,nowKey=now&&ALL[now].d.n+'.'+ALL[now].topic;
+const sel=stages[+si]||(nowKey&&stageOf(nowKey))||stages[0],topic=si&&ti!==undefined?sel.topics[+ti]:null;
