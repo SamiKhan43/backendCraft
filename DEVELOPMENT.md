@@ -1,37 +1,25 @@
-# Backend Craft — development progress
+# Backend Craft — development notes
 
-## This implementation pass
+## Current architecture
 
-### Completed
-- Inspected all eight source files in the supplied ZIP.
-- Confirmed the current project is a static, browser-only application with no server-side backend or build system.
-- Preserved the existing curriculum taxonomy, lesson registry, assessment workflow, local data model, project records, ADRs, system-design workspace, journal, analytics and export/import behavior.
-- Reworked the visual system around graphite surfaces, restrained blue/teal accents, clearer hierarchy, improved spacing, focus states and responsive layouts.
-- Added a skip-to-content link and explicit navigation/toolbar landmarks.
-- Added a dependency-free Node smoke-test suite and npm scripts.
-- Added architecture and content-coverage documentation.
-- Added an in-app **Content coverage** page that derives domain, concept, topic and written-lesson counts from the actual curriculum and lesson registries.
+Backend Craft is a static, local-first Vanilla JavaScript application. It has no server-side backend or build system. Run it with `python3 -m http.server 8000`; Node.js 20+ is used for tests and syntax checks.
 
-### Verified
-- All six JavaScript source files pass `node --check`.
-- Five Node smoke tests pass. They cover curriculum integrity, written lesson registration, assessment scheduling, project-record creation and invalid backup rejection.
-- All six JavaScript files pass syntax checks.
-- A Chromium headless launch was attempted but timed out in this environment, so browser-level rendering and interaction testing remain unverified.
-- Current content inventory: 22 domains, 129 topic groups, 554 concept entries, and 6 written lessons.
+- `index.html` loads the application shell and scripts.
+- `curriculum.js` builds the 22-domain taxonomy from `TAX`; `store.js` owns progress and local data.
+- `lessons.js`, `lessons-http.js`, `lessons-api.js`, and `lessons-os.js` register authored lessons. The 31 domain 01 Markdown sources in `content/` compile to `lessons-os.js` with `npm run build:lessons`.
+- `topic-library.js` renders question-first discovery, the progressive lesson reader, persisted section visits/bookmarks, and mechanism-specific interactive studies; `topic-library.css` contains its isolated styles.
+- `app.js`, `ui.js`, and `views.js` provide routing, shared navigation, and workspace views.
+- `db.js` persists progress in IndexedDB and keeps the existing localStorage/JSON backup compatibility.
 
-### Remaining
-- Expand written lessons in researched batches; the current six lessons cover PostgreSQL transactions only.
-- Add deeper interactive assessments and practical code-execution workflows.
-- Improve data migration/versioning and resilience around browser storage.
-- Add automated browser-level interaction tests and accessibility checks.
-- Consider a backend only when multi-device sync, accounts, collaboration or server-side execution become real requirements.
+## Measured content
 
-### Known limitations
-- Progress is stored in `localStorage` in the current browser.
-- There is no authentication, server API, hosted database, cloud sync or multi-user support.
-- Self-assessments are learner-recorded; the app does not independently verify code or architecture capability.
-- The lesson registry is much smaller than the curriculum taxonomy. Do not treat topic coverage as lesson completion.
+The Generic runtime track contains 22 domains, 129 topic groups and 554 concepts. There are 64 registered lesson entries: 31 Markdown, 23 full 14-part lessons, and 10 compact lessons. The other 490 concepts remain mapped but do not yet have authored lessons. Library discovery surfaces authored questions first; the complete map and mapped-only search results remain available with their status clearly labeled. Existing lesson formats are split into focused sections in the library view, with the current section and visited sections saved per concept. Three API/contract lessons have independent approval; the 31 domain 01 lessons are author-checked but not independently reviewed. See `CURRICULUM_INVENTORY.md` and `CONTENT_STATUS.md`.
 
-## Next implementation task
+## Development checks
 
-Author and verify the first Python async/ASGI lesson batch, then add browser-level smoke tests for navigation, study sessions, record CRUD and backup restore.
+```bash
+npm test
+npm run check
+```
+
+The app remains local-first: there is no authentication, cloud sync, automated grading, or server-side execution. Export a JSON backup before moving browsers or clearing local data.

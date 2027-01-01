@@ -2,19 +2,19 @@
    Every rule excludes .home-page. */
 body:not(.home-page) { --r:rgb(255 255 255/.1); --panel:rgb(16 21 34/.82); }
 body:not(.home-page) #main { background:linear-gradient(rgb(9 11 18/.35),#090b12 420px) top/100% 420px no-repeat, url(assets/ridges.webp) top center/max(100%,1100px) auto no-repeat, url(assets/contours.svg) 0 420px/960px, #090b12; padding:clamp(24px,4vw,56px) clamp(16px,4vw,56px) 112px; }
-body:not(.home-page) #main > * { max-width:1200px; margin-inline:auto; }
-body:not(.home-page) #main :where(div,section,article,aside,ul,ol,li,header,a,button,table,tr,td,th,details,label,h1,h2,h3,p,span,small) { background:transparent; box-shadow:none; border-color:var(--r); }
+body:not(.home-page) #main > :not(.lib-page) { max-width:1200px; margin-inline:auto; }
+body:not(.home-page) #main :where(div,section,article,aside,ul,ol,li,header,a,button,table,tr,td,th,details,label,h1,h2,h3,p,span,small):not(.lib-page, .lib-page *) { background:transparent; box-shadow:none; border-color:var(--r); }
 body:not(.home-page) :is(#hdr,#nav) { border-color:var(--r); }
-body:not(.home-page) #main h1 { font-size:clamp(34px,4.6vw,60px); line-height:1.06; letter-spacing:-.045em; font-weight:600; margin:0 0 12px; text-wrap:balance; }
-body:not(.home-page) #main h2 { font-size:clamp(21px,2.2vw,28px); margin:48px 0 12px; line-height:1.2; }
-body:not(.home-page) #main h3 { font-size:18px; margin-top:32px; }
-body:not(.home-page) #main :is(p,li) { line-height:1.75; }
-body:not(.home-page) #main :is(.mut,small,.desc) { color:#a3acc0; }
-body:not(.home-page) #main .desc { font-size:16px; max-width:64ch; margin:0 0 32px; }
+body:not(.home-page) #main h1:not(.lib-page, .lib-page *) { font-size:clamp(34px,4.6vw,60px); line-height:1.06; letter-spacing:-.045em; font-weight:600; margin:0 0 12px; text-wrap:balance; }
+body:not(.home-page) #main h2:not(.lib-page, .lib-page *) { font-size:clamp(21px,2.2vw,28px); margin:48px 0 12px; line-height:1.2; }
+body:not(.home-page) #main h3:not(.lib-page, .lib-page *) { font-size:18px; margin-top:32px; }
+body:not(.home-page) #main :is(p,li):not(.lib-page, .lib-page *) { line-height:1.75; }
+body:not(.home-page) #main :is(.mut,small,.desc):not(.lib-page, .lib-page *) { color:#a3acc0; }
+body:not(.home-page) #main .desc:not(.lib-page, .lib-page *) { font-size:16px; max-width:64ch; margin:0 0 32px; }
 body:not(.home-page) #main .crumb { color:#65c9b7; margin:0 0 8px; font-size:14px; }
-body:not(.home-page) #main :is(input,select,textarea) { background:#101522; border:1px solid var(--r); border-radius:8px; padding:11px 14px; color:var(--ink); }
-body:not(.home-page) #main button:not(.pri,.row) { background:rgb(20 26 39/.7); border:1px solid var(--r); border-radius:8px; padding:9px 16px; }
-body:not(.home-page) #main button.pri { border-radius:8px; padding:11px 20px; }
+body:not(.home-page) #main :is(input,select,textarea):not(.lib-page, .lib-page *) { background:#101522; border:1px solid var(--r); border-radius:8px; padding:11px 14px; color:var(--ink); }
+body:not(.home-page) #main button:not(.pri,.row):not(.lib-page, .lib-page *) { background:rgb(20 26 39/.7); border:1px solid var(--r); border-radius:8px; padding:9px 16px; }
+body:not(.home-page) #main button.pri:not(.lib-page, .lib-page *) { border-radius:8px; padding:11px 20px; }
 body:not(.home-page) #main .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-block:12px; }
 body:not(.home-page) #main .bar > input { flex:1 1 240px; }
 

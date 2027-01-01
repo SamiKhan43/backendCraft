@@ -6534,7 +6534,7 @@ html[data-theme="dark"] a {
   color: #a6d2d3;
 }
 
-html[data-theme="dark"] a:hover {
+html[data-theme="dark"] a:hover:not(.lib-page, .lib-page *) {
   color: #d1e8e7;
 }
 
@@ -6547,11 +6547,11 @@ html[data-theme="dark"] :focus-visible {
   outline-color: #9bd3d2;
 }
 
-html[data-theme="dark"] button:not(.pri),
-html[data-theme="dark"] input,
-html[data-theme="dark"] select,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] summary,
+html[data-theme="dark"] button:not(.pri):not(.lib-page, .lib-page *),
+html[data-theme="dark"] input:not(.lib-page, .lib-page *),
+html[data-theme="dark"] select:not(.lib-page, .lib-page *),
+html[data-theme="dark"] textarea:not(.lib-page, .lib-page *),
+html[data-theme="dark"] summary:not(.lib-page, .lib-page *),
 html[data-theme="dark"] #hdr > button[data-nav],
 html[data-theme="dark"] #hdr > button[data-pal],
 html[data-theme="dark"] #hdr .iconbtn,
@@ -6561,21 +6561,21 @@ html[data-theme="dark"] .menu summary {
   color: var(--ink);
 }
 
-html[data-theme="dark"] button:not(.pri):hover,
-html[data-theme="dark"] summary:hover {
+html[data-theme="dark"] button:not(.pri):hover:not(.lib-page, .lib-page *),
+html[data-theme="dark"] summary:hover:not(.lib-page, .lib-page *) {
   border-color: #68858d;
   background: #29414d;
 }
 
-html[data-theme="dark"] button.pri,
-html[data-theme="dark"] body:not(.home-page) button.pri {
+html[data-theme="dark"] button.pri:not(.lib-page, .lib-page *),
+html[data-theme="dark"] body:not(.home-page) button.pri:not(.lib-page, .lib-page *) {
   border-color: #8ec4c7;
   background: #8ec4c7;
   color: #10232c;
 }
 
-html[data-theme="dark"] button.pri:hover,
-html[data-theme="dark"] body:not(.home-page) button.pri:hover {
+html[data-theme="dark"] button.pri:hover:not(.lib-page, .lib-page *),
+html[data-theme="dark"] body:not(.home-page) button.pri:hover:not(.lib-page, .lib-page *) {
   border-color: #b0d8d8;
   background: #b0d8d8;
   color: #10232c;
