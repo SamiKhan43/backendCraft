@@ -5,12 +5,16 @@
 - Domains: 22
 - Topic groups: 129
 - Stable concept entries: 554
-- Authored lesson registry entries: 33
+- Authored lesson registry entries: 64
+- Markdown lessons (`deep` format): 31
 - Full 14-part lesson entries: 23
 - Older short lesson entries: 10
 - Independently approved lessons: 3 (GraphQL query cost limits, Contracts/OpenAPI, Contracts/schema validation)
 
 ## Authored domains
+
+### Computing and OS foundations
+- All 31 concepts in Processes and threads, Memory, I/O, Concurrency, Data structures in practice and Linux tooling. Source: `content/01-computing-os/*.md`, compiled to `lessons-os.js` and rendered by `lesson-markdown.js`.
 
 ### API design and communication
 - REST: resource modeling, status and error contracts, pagination, filtering and sorting, content negotiation

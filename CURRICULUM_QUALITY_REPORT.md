@@ -47,3 +47,15 @@ The existing `smoke.test.cjs` full-lesson test derives the concept ID and reject
 - Automated tests and syntax checks: passed under Node.js 24.18.0
 - Review claim accuracy against official GraphQL, OpenAPI and JSON Schema or framework documentation.
 - Maintain the independent-review record for the approved batch.
+
+## Domain 01: Computing and OS foundations (2027-01-01)
+
+Status: written, author-checked, **not independently reviewed**.
+
+Checked: every concept has a lesson with self-check questions and references; all pages render at 1280px and 390px without script errors or page overflow; most Python examples were executed on Python 3.12 in a single-CPU sandbox.
+
+Not checked: reference URLs were not individually fetched; shell, kernel, container, Redis, Go and PostgreSQL examples were not executed; FastAPI and forking examples were not run end to end; Python 3.14/3.15 behaviour was not exercised.
+
+Scope note: arrays, dynamic arrays and linked lists are covered in "complexity analysis", sets in "hash tables", deques in "heaps and queues".
+
+Notes adaptation: the supplied six-module notes were integrated into the existing 31-concept structure. Lesson IDs and deeper material were retained, with a progressive Foundation / Engineering detail / Advanced practice structure, module overviews, review prompts, and further-reading references.

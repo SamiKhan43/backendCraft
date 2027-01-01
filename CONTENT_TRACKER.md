@@ -5,7 +5,8 @@
 - Concepts: 554
 - Full 14-part lessons: 23
 - Older short lessons to expand: 10
-- Not written: 521
+- Markdown lessons (domain 01, not independently reviewed): 31
+- Not written: 490
 - Independently reviewed: 3
 
 Next: Contracts versioning and backward compatibility, then request-safety and asynchronous API lessons.
@@ -13,37 +14,37 @@ Next: Contracts versioning and backward compatibility, then request-safety and a
 ## Concepts by domain
 
 ### 01 Computing and OS foundations
-- [ ] Processes and threads: process lifecycle
-- [ ] Processes and threads: scheduling
-- [ ] Processes and threads: context switching
-- [ ] Processes and threads: signals
-- [ ] Processes and threads: inter-process communication
-- [ ] Memory: stack and heap
-- [ ] Memory: virtual memory
-- [ ] Memory: paging and page cache
-- [ ] Memory: allocation
-- [ ] Memory: leaks and OOM behavior
-- [ ] I/O: blocking and non-blocking
-- [ ] I/O: epoll, kqueue, io_uring
-- [ ] I/O: buffering
-- [ ] I/O: fsync and durability
-- [ ] I/O: file descriptors
-- [ ] Concurrency: mutexes and semaphores
-- [ ] Concurrency: atomics
-- [ ] Concurrency: memory models
-- [ ] Concurrency: deadlocks and livelocks
-- [ ] Concurrency: race conditions
-- [ ] Concurrency: lock-free structures
-- [ ] Data structures in practice: hash tables
-- [ ] Data structures in practice: trees and tries
-- [ ] Data structures in practice: heaps and queues
-- [ ] Data structures in practice: probabilistic structures
-- [ ] Data structures in practice: complexity analysis
-- [ ] Linux tooling: shell
-- [ ] Linux tooling: process inspection
-- [ ] Linux tooling: network inspection
-- [ ] Linux tooling: syscall tracing
-- [ ] Linux tooling: resource limits
+- [x] Processes and threads: process lifecycle
+- [x] Processes and threads: scheduling
+- [x] Processes and threads: context switching
+- [x] Processes and threads: signals
+- [x] Processes and threads: inter-process communication
+- [x] Memory: stack and heap
+- [x] Memory: virtual memory
+- [x] Memory: paging and page cache
+- [x] Memory: allocation
+- [x] Memory: leaks and OOM behavior
+- [x] I/O: blocking and non-blocking
+- [x] I/O: epoll, kqueue, io_uring
+- [x] I/O: buffering
+- [x] I/O: fsync and durability
+- [x] I/O: file descriptors
+- [x] Concurrency: mutexes and semaphores
+- [x] Concurrency: atomics
+- [x] Concurrency: memory models
+- [x] Concurrency: deadlocks and livelocks
+- [x] Concurrency: race conditions
+- [x] Concurrency: lock-free structures
+- [x] Data structures in practice: hash tables
+- [x] Data structures in practice: trees and tries
+- [x] Data structures in practice: heaps and queues
+- [x] Data structures in practice: probabilistic structures
+- [x] Data structures in practice: complexity analysis
+- [x] Linux tooling: shell
+- [x] Linux tooling: process inspection
+- [x] Linux tooling: network inspection
+- [x] Linux tooling: syscall tracing
+- [x] Linux tooling: resource limits
 
 ### 02 Networking and protocols
 - [ ] Network fundamentals: IP and subnetting
@@ -124,9 +125,9 @@ Next: Contracts versioning and backward compatibility, then request-safety and a
 - [ ] Contracts: versioning
 - [ ] Contracts: backward compatibility
 - [ ] Contracts: deprecation
-- [ ] Request safety: idempotency keys (short)
-- [ ] Request safety: timeouts (short)
-- [ ] Request safety: rate limits and quotas (short)
+- [x] Request safety: idempotency keys (short)
+- [x] Request safety: timeouts (short)
+- [x] Request safety: rate limits and quotas (short)
 - [ ] Request safety: conditional requests
 - [ ] Asynchronous APIs: webhooks
 - [ ] Asynchronous APIs: signature verification
@@ -177,7 +178,7 @@ Next: Contracts versioning and backward compatibility, then request-safety and a
 - [ ] SQL: window functions
 - [ ] SQL: CTEs
 - [ ] SQL: upserts
-- [ ] Indexing: B-trees (short)
+- [x] Indexing: B-trees (short)
 - [ ] Indexing: composite and covering indexes
 - [ ] Indexing: partial and expression indexes
 - [ ] Indexing: full-text and inverted indexes
@@ -185,12 +186,12 @@ Next: Contracts versioning and backward compatibility, then request-safety and a
 - [ ] Query performance: planner statistics
 - [ ] Query performance: slow query analysis
 - [ ] Query performance: N+1 queries
-- [ ] Transactions: ACID (short)
-- [ ] Transactions: isolation levels (short)
-- [ ] Transactions: anomalies (short)
-- [ ] Transactions: MVCC (short)
-- [ ] Transactions: optimistic and pessimistic locking (short)
-- [ ] Transactions: deadlocks (short)
+- [x] Transactions: ACID (short)
+- [x] Transactions: isolation levels (short)
+- [x] Transactions: anomalies (short)
+- [x] Transactions: MVCC (short)
+- [x] Transactions: optimistic and pessimistic locking (short)
+- [x] Transactions: deadlocks (short)
 - [ ] Operations: connection pooling
 - [ ] Operations: online schema migrations
 - [ ] Operations: backups and point-in-time recovery
