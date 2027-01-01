@@ -4,7 +4,8 @@
   "private": true,
   "description": "A local-first engineering learning and project workspace.",
   "scripts": {
+    "build:lessons": "node tools/build-lessons.cjs",
     "test": "node --test tests/*.test.cjs",
-    "check": "node --check analytics.js && node --check icons.js && node --check roadmap.js && node --check app.js && node --check curriculum.js && node --check db.js && node --check lessons.js && node --check lessons-http.js && node --check lessons-api.js && node --check store.js && node --check ui.js && node --check views.js"
+    "check": "node --check analytics.js && node --check icons.js && node --check roadmap.js && node --check app.js && node --check curriculum.js && node --check db.js && node --check lessons.js && node --check lessons-http.js && node --check lessons-api.js && node --check lessons-os.js && node --check tools/build-lessons.cjs && node --check store.js && node --check ui.js && node --check views.js"
   }
 }
