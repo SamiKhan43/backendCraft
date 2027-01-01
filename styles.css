@@ -6998,3 +6998,132 @@ html[data-theme="dark"] body:not(.home-page) #nav {
   border-right-color: #263943;
   background: #0c1720;
 }
+
+html[data-theme="dark"] body:not(.home-page) #nav a.on {
+  background: #29444c;
+  color: #e0eded;
+  box-shadow: inset 3px 0 #8ec4c7;
+}
+
+html[data-theme="dark"] body:not(.home-page) #nav a.on svg {
+  color: #a8d7d6;
+}
+
+html[data-theme="dark"] body:not(.home-page) #hdr {
+  border-bottom-color: #2c414b;
+  background: rgb(18 31 41 / 92%);
+}
+
+html[data-theme="dark"] body:not(.home-page) .hero,
+html[data-theme="dark"] body:not(.home-page) .panel,
+html[data-theme="dark"] body:not(.home-page) .list,
+html[data-theme="dark"] body:not(.home-page) .stats > div,
+html[data-theme="dark"] body:not(.home-page) .cards a,
+html[data-theme="dark"] body:not(.home-page) .records .row,
+html[data-theme="dark"] body:not(.home-page) table,
+html[data-theme="dark"] body:not(.home-page) .domnav,
+html[data-theme="dark"] body:not(.home-page) dialog,
+html[data-theme="dark"] body:not(.home-page) .today aside {
+  border-color: #334a55;
+  background: #1a2b36;
+  color: #dce7ea;
+}
+
+html[data-theme="dark"] body:not(.home-page) .today .hero {
+  border-color: #3c5965;
+  border-left-color: #8ec4c7;
+  background: linear-gradient(135deg, #203844, #1a2b36 72%);
+}
+
+html[data-theme="dark"] body:not(.home-page) .stats > div {
+  border-top-color: #628991 !important;
+}
+
+html[data-theme="dark"] body:not(.home-page) .template-grid button,
+html[data-theme="dark"] body:not(.home-page) .template-grid button:nth-child(3n + 1),
+html[data-theme="dark"] body:not(.home-page) .template-grid button:nth-child(3n + 2),
+html[data-theme="dark"] body:not(.home-page) .template-grid button:nth-child(3n) {
+  border-color: #3b535e;
+  background: #1c303b;
+  color: #dce7ea;
+}
+
+html[data-theme="dark"] body:not(.home-page) .template-grid button:hover {
+  background: #29434e;
+}
+
+html[data-theme="dark"] body:not(.home-page) .empty {
+  border-color: #3b535e;
+  background: #192b36;
+}
+
+html[data-theme="dark"] body:not(.home-page) .pill {
+  border-color: #405761;
+  background: #243a45;
+  color: #c8d8dc;
+}
+
+html[data-theme="dark"] body:not(.home-page) .pill.ac {
+  border-color: #39654f;
+  background: #1b3a30;
+  color: #a9ddbd;
+}
+
+html[data-theme="dark"] body:not(.home-page) .pill.bad {
+  border-color: #714441;
+  background: #402b2b;
+  color: #e5b3aa;
+}
+
+html[data-theme="dark"] body:not(.home-page) th {
+  border-bottom-color: #3a505b;
+  background: #263c47;
+  color: #c7d7dc;
+}
+
+html[data-theme="dark"] body:not(.home-page) td {
+  border-bottom-color: #2e444f;
+  color: #d5e0e3;
+}
+
+html[data-theme="dark"] body:not(.home-page) tr:nth-child(even) td {
+  background: #1d303b;
+}
+
+html[data-theme="dark"] .skip-link {
+  background: #8ec4c7;
+  color: #10232c;
+}
+
+html[data-theme="dark"] #toast {
+  border: 1px solid #49636d;
+  background: #1b303b;
+  color: #e3ecef;
+}
+
+html[data-theme="dark"] dialog::backdrop {
+  background: rgb(4 12 18 / 72%);
+}
+
+html[data-theme="dark"] #pal {
+  border-color: #415761;
+  background: #172832;
+  color: #e3ecef;
+}
+
+html[data-theme="dark"] #pal .row {
+  border-color: #334a55;
+  background: #1e323e;
+}
+
+@media (max-width: 800px) {
+  html[data-theme="dark"] body.home-page .landing-hero::before {
+    background-position: 65% center;
+  }
+}
+
+@media (max-width: 560px) {
+  body.home-page .landing-nav nav > a:not(.landing-nav-cta) {
+    display: none;
+  }
+}
