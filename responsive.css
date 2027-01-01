@@ -1,85 +1,73 @@
-/* Responsive rules, mobile first. Loaded last. */
-body.home-page #main :is(a,span,b,small,p,i,em,strong), body.home-page #main :is(.landing-note,.eyebrow,.section-kicker,.capability-heading,.system-topline,.request-status,.value-number,.boundary-index,.domain-index),
-#main :is(th,.template-index,.pie-center small) { font-size:max(12px,1em); }
-body.home-page #main :is(.system-topline,.request-chip,.system-layer,.system-foot,.landing-note,.eyebrow,.section-kicker,.capability-heading,.value-number,.boundary-index,.domain-index,.landing-proof,.landing-footer,.curriculum-footnote,.honesty-stat,.capability-strip,.domain-tile) :is(span,b,small,em,i,a), #main :is(.landing-note,.eyebrow,.section-kicker,.capability-heading,.boundary-index,.domain-index,.value-number,.system-topline,.request-status,.template-index,.pie-center,.pie-center small) { font-size:12px !important; }
+/* Responsive layer, loaded last. Breakpoints: 1024 (tablet), 800 (app shell), 560 (phone), 360 (narrow). */
 
-/* Phones */
-@media (max-width:639px) {
-  html[data-theme] body.home-page .landing-nav { height:auto; flex-wrap:wrap; padding-block:10px; }
-  html[data-theme] body.home-page .landing-nav nav { display:flex; flex-wrap:wrap; width:100%; gap:8px; justify-content:stretch; }
-  html[data-theme] body.home-page .landing-nav nav a { flex:1 1 40%; min-height:44px; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:8px; font-size:14px; }
-  html[data-theme] body.home-page .landing-nav nav .landing-nav-cta { flex-basis:100%; }
-  body.home-page .landing-nav { position:static !important; }
-  body.home-page .landing-actions > a { width:100%; }
-  html[data-theme] #main :is(input,select,textarea) { font-size:16px; }
-  html[data-theme] body:not(.home-page) main { padding-inline:16px; }
-  .chips, .filters { flex-wrap:wrap !important; overflow:visible !important; }
-}
+/* Type floor and wide screens */
+#main :is(small,th), #main .template-index { font-size:max(12px,1em); }
+@media (min-width:1600px) { body:not(.home-page) #main > * { max-width:1360px; margin-inline:auto; } }
+html[data-theme] body.home-page :is(#shell,#main,#main > .landing) { width:100%; max-width:none; margin:0; }
+html[data-theme] body.home-page .landing > * { max-width:none; width:100%; margin-inline:0; box-sizing:border-box; }
+html[data-theme] body.home-page .landing > .workspace-promo { width:auto; margin-inline:max(16px,calc((100% - 1200px)/2)); padding-inline:clamp(20px,4vw,56px); }
 
-/* Touch devices and narrow screens: 44px targets */
 @media (max-width:1024px), (pointer:coarse) {
-  body #main :is(button,select,input:not([type=checkbox],[type=radio]),summary), body #hdr :is(button,summary,.iconbtn,.tabs a), body #nav a, body.home-page .landing-nav a, body.home-page .section-heading a { min-height:44px; min-width:44px; }
-  body #hdr .tabs a, body #hdr .iconbtn, body.home-page .landing-nav a, body.home-page .section-heading a { display:inline-flex; align-items:center; justify-content:center; }
-}
-
-/* Drawer (phones and portrait tablets): vertical, scrollable */
-@media (max-width:800px) {
-  html[data-theme] body.drawer #nav { display:flex !important; flex-direction:column; align-items:stretch; justify-content:flex-start; position:fixed; inset:0 auto 0 0; width:min(300px,85vw); height:100dvh; padding:16px 12px; gap:4px; overflow-y:auto; z-index:50; }
-  html[data-theme] body.drawer #nav > a { flex:0 0 auto; flex-direction:row; justify-content:flex-start; width:100%; min-height:48px; gap:12px; font-size:15px; }
-  html[data-theme] body.drawer #nav > a > span { display:inline; font-size:15px; }
-  html[data-theme] body.drawer #nav a.extra { display:flex !important; }
-  html[data-theme] body.drawer #nav .nav-caption { display:none; }
-}
-
-/* Large screens */
-@media (min-width:1600px) {
-  body:not(.home-page) #main > * { max-width:1360px; margin-inline:auto; }
-}
-#main :is(small,th), #main :is(table,.coverage) :is(span,small,b,a), #main .template-index { font-size:max(12px,1em) !important; }
-@media (max-width:1024px), (pointer:coarse) {
-  body.home-page .landing-nav nav a { min-height:44px; }
-}
-@media (max-width:800px) {
-  body:not(.drawer) #nav a.brand { display:none !important; }
-  body:not(.drawer) #nav a { flex:1 1 0; min-width:0 !important; padding-inline:2px; font-size:12px; overflow-wrap:normal; }
-}
-@media (max-width:1024px) {
-  body #main .domnav { display:flex; flex-direction:column; align-items:stretch; max-height:min(264px,40dvh); overflow:hidden auto; }
+body #main :is(button,select,input:not([type=checkbox],[type=radio]),summary), body.home-page .landing-nav a { min-height:44px; min-width:44px; }
+  body #main .domnav { display:flex; flex-direction:column; max-height:min(264px,40dvh); overflow:hidden auto; }
   body #main .domnav .row { flex:0 0 auto; width:100%; min-height:44px; text-align:left; }
 }
-#main [data-page], #main .desc, body:not(.home-page) #main :is(.mut,.mono,td,li span) { font-size:max(12px,1em); }
-/* Homepage spans the window; its content stays within 1200px */
-html[data-theme] body.home-page #main > .landing { max-width:none !important; width:100% !important; margin:0 !important; }
-/* Section tabs get their own row when space is tight */
-@media (max-width:1024px) {
-  html[data-theme] body #hdr { flex-wrap:wrap; height:auto; min-height:60px; padding-block:6px; }
-  html[data-theme] body #hdr .tabs { order:9; flex:1 0 100%; display:flex; flex-wrap:wrap; overflow:visible; }
-  html[data-theme] body #hdr [data-nav] { margin-right:auto; }
-}
-html[data-theme] body.home-page #shell, html[data-theme] body.home-page #main { width:100% !important; max-width:none !important; margin:0 !important; }
-html[data-theme] body.home-page .landing > * { max-width:none !important; width:100%; margin-inline:0; box-sizing:border-box; }
-html[data-theme] body.home-page .landing > .workspace-promo { width:auto; margin-inline:max(16px,calc((100% - 1200px)/2)); padding-inline:clamp(22px,4vw,56px) !important; }
 
-@media (max-width:850px) {
-  html[data-theme="dark"] body.home-page .landing-nav {
-    height:auto;
-    min-height:64px;
-    flex-wrap:wrap;
-    padding-block:10px;
-  }
-  html[data-theme="dark"] body.home-page .landing-brand { flex:1 0 100%; }
-  html[data-theme="dark"] body.home-page .landing-nav nav {
-    width:100%;
-    flex:1 0 100%;
-    flex-wrap:wrap;
-    justify-content:flex-start;
-    gap:4px;
-  }
-  html[data-theme="dark"] body.home-page .landing-nav nav a {
-    flex:0 0 auto;
-    padding-inline:10px;
-  }
+/* App shell: phones and portrait tablets */
+@media (max-width:800px) {
+  :root { --gutter:clamp(14px,4.5vw,28px); --tabbar:calc(64px + env(safe-area-inset-bottom)); --radius-m:12px; }
+  html { scroll-padding-bottom:var(--tabbar); }
+
+  /* Toolbar: one row of actions, one scrolling row of section tabs */
+
+  /* Bottom bar: four primary destinations and More */
+
+  /* More: a bottom sheet holding the secondary destinations */
+
+  /* Page frame */
+  html[data-theme] body:not(.home-page) #shell { margin:0; width:100%; min-width:0; height:100dvh; }
+  html[data-theme] body:not(.home-page) #main { padding:20px var(--gutter) calc(var(--tabbar) + 32px); min-width:0; overflow-x:hidden; }
+  html[data-theme] body:not(.home-page) #main h1 { font-size:clamp(1.6rem,7vw,2rem); line-height:1.15; text-wrap:balance; }
+  html[data-theme] body:not(.home-page) #main h2 { font-size:clamp(1.25rem,5.4vw,1.5rem); line-height:1.25; }
+  html[data-theme] #main :is(input,select,textarea) { font-size:16px; max-width:100%; }
+  html[data-theme] #main :is(img,svg,video,canvas) { max-width:100%; }
+  html[data-theme] #main :is(pre,.lib-diagram-scroll) { max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+  html[data-theme] #main :is(p,li,h1,h2,h3,a) { overflow-wrap:break-word; }
+  #toast { bottom:calc(var(--tabbar) + 12px); left:16px; right:16px; }
+
+  /* Filter rows scroll sideways instead of stacking into a wall */
+  html[data-theme] body #main .chips { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:8px; margin-inline:calc(-1 * var(--gutter)); padding:2px var(--gutter) 8px; scrollbar-width:none; }
+  html[data-theme] body #main .chips > * { flex:0 0 auto; white-space:nowrap; }
+
+  /* Domain switcher: one swipeable row */
+  html[data-theme] body #main .domnav { flex-direction:row; max-height:none; overflow-x:auto; overflow-y:hidden; gap:8px; scrollbar-width:none; }
+  html[data-theme] body #main .domnav .row { width:auto; white-space:nowrap; }
+
+  /* Curriculum: compact domain header, topics as a divided list */
+  html[data-theme] #main .domain { display:block; padding:20px 0; }
+  html[data-theme] #main .domain > header { position:static; width:auto; margin-bottom:12px; }
+  html[data-theme] #main .domain .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:0 16px; }
 }
+
+/* Homepage on phones */
 @media (max-width:639px) {
-  html[data-theme="dark"] body.home-page .landing-nav nav .landing-nav-cta { flex:1 0 100%; }
+  html[data-theme] body.home-page .landing-nav { display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:center; gap:12px; height:auto; min-height:64px; padding:calc(8px + env(safe-area-inset-top)) 16px 8px; }
+  html[data-theme] body.home-page .landing-nav nav { display:flex; width:auto; flex:0 0 auto; }
+  html[data-theme] body.home-page .landing-nav nav a:not(.landing-nav-cta) { display:none; }
+  html[data-theme] body.home-page .landing-nav nav a { display:inline-flex; align-items:center; white-space:nowrap; font-size:14px; padding-inline:14px; width:auto; }
+  html[data-theme] body.home-page .landing h1 { font-size:clamp(2rem,10.5vw,3rem); line-height:1.08; text-wrap:balance; }
+  body.home-page .landing-actions > a { width:100%; justify-content:center; }
+}
+
+@media (max-width:360px) {
+}
+
+@media (max-width:800px) {
+  html[data-theme] body #main .row[data-tp] { display:grid; grid-template-columns:32px minmax(0,1fr) auto; align-items:center; gap:12px; width:100%; padding:14px 0; text-align:left; }
+  html[data-theme] body #main .row[data-tp] .grow { width:auto; min-width:0; }
+  /* Open lesson: drop list tools and the card frame so the text gets the full width */
+  html[data-theme] body #main:has(.rail:not(.only)) .bar:has(#q) { display:none; }
+  html[data-theme] body #main .split > .panel { padding:16px 0 0; border:0; border-top:1px solid var(--line); border-radius:0; background:none; box-shadow:none; min-width:0; }
+  html[data-theme] body #main .an [class*="seg"] { display:flex; flex-wrap:nowrap; }
+  html[data-theme] body #main .an [class*="seg"] button { flex:1; white-space:nowrap; padding-inline:4px; }
 }

@@ -13,9 +13,6 @@ html[data-theme] body :is(code,pre,kbd,.mono,.brand-mark,.request-chip *,.system
 html[data-theme] body :is(h1,h2,h3):not(.lib-page, .lib-page *) { color:var(--ink); font-weight:600; letter-spacing:-.025em; }
 
 html[data-theme] body, html[data-theme] #shell { background:var(--bg); color:var(--ink); }
-html[data-theme] #nav { background:var(--nav); border-right:1px solid var(--line); }
-html[data-theme] #nav a.on { background:var(--accent-soft); color:#fff; box-shadow:inset 2px 0 var(--accent); }
-html[data-theme] #hdr { background:rgb(9 11 18/.9); border-bottom:1px solid var(--line); }
 html[data-theme] body button.pri:not(.lib-page, .lib-page *), html[data-theme] body.home-page :is(.primary-link,.landing-nav-cta) { background:#638cff !important; border-color:#638cff !important; color:#090b12 !important; font-weight:700; }
 
 /* Homepage */
@@ -62,9 +59,6 @@ html[data-theme] body.home-page main .landing :is(h2,h3,h2 span) { font-family:v
 html[data-theme] body.home-page main .landing :is(.domain-tile,.curriculum-footnote,.capability-strip>*,.workspace-list>*) { background:transparent !important; }
 html[data-theme] body.home-page main .landing .domain-tile:hover { background:var(--accent-soft) !important; }
 html[data-theme] body.home-page .method-section::after { display:none !important; }
-html[data-theme] #nav { background:var(--nav) !important; }
-html[data-theme] #nav a.on { background:var(--accent-soft) !important; }
-html[data-theme] #nav a.on svg { color:var(--accent) !important; }
 
 /* Backend Craft brand */
 html[data-theme] :is(.brand-mark,.landing .brand-mark) { display:grid; place-items:center; width:32px !important; height:32px !important; padding:0 !important; background:none !important; border:0 !important; }

@@ -42,6 +42,7 @@ const study=id=>{studyConcept(id)};
 function refreshLibrary(){const m=$('#main'),y=m.scrollTop;m.innerHTML=libraryView();window.lucide?.createIcons();m.scrollTop=y}
 async function onClick(e){if(e.target==pal)return pal.close();
 const stage=e.target.closest('[data-library-stage]');if(current=='library'&&stage){libraryActivateStage(stage.dataset.libraryStage);return render()}
+if(document.body.classList.contains('drawer')&&!e.target.closest('#nav,[data-nav]'))document.body.classList.remove('drawer');
 const t=e.target.closest('button,a,#export');if(!t){if(e.target==document.body){document.body.classList.remove('drawer');$('#hdr [data-nav]')?.setAttribute('aria-expanded','false')}return}const d=t.dataset;
 if('themeToggle'in d){db.settings.theme=db.settings.theme=='dark'?'light':'dark';save();const dark=db.settings.theme=='dark',label=dark?'Switch to light mode':'Switch to dark mode';document.documentElement.dataset.theme=dark?'dark':'light';document.querySelectorAll('[data-theme-toggle]').forEach(b=>{const showLabel=!!b.querySelector('[data-theme-label]');b.setAttribute('aria-label',label);b.setAttribute('title',label);b.setAttribute('aria-pressed',String(dark));b.innerHTML=`<i data-lucide="${dark?'sun':'moon'}"></i>${showLabel?`<span data-theme-label>${label}</span>`:''}`});window.lucide?.createIcons();return}
 const link=t.getAttribute('href');if(d.scroll){e.preventDefault();document.getElementById(d.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});return}if(link==='#main'){e.preventDefault();$('#main')?.focus();$('#main')?.scrollIntoView({block:'start'});return}if(link?.startsWith('#')){e.preventDefault();if(!d.edit&&!d.c&&!d.dom)return go(link.slice(1))}
@@ -124,3 +125,7 @@ addEventListener('popstate',e=>apply(e.state));
 addEventListener('storage',e=>{if(e.key==KEY&&e.newValue&&reload(e.newValue)&&!document.activeElement?.matches('textarea,input'))apply(null)});
 onSave=ok=>flash(ok?'Saved':'Not saved: browser storage is full or blocked. Export a backup now.',!ok);
 initDB().finally(()=>{migrate();build();if(!location.hash)history.replaceState(null,'','#home');apply(history.state)});
+
+// Drawer: lock the page behind it and move focus in and out.
+let drawerWas=false;new MutationObserver(()=>{const o=document.body.classList.contains('drawer');if(o==drawerWas)return;drawerWas=o;$('#shell').inert=o;$('#hdr [data-nav]')?.setAttribute('aria-expanded',String(o));$(o?'#nav .nv-close':'#hdr [data-nav]')?.focus()}).observe(document.body,{attributeFilter:['class']});
+matchMedia('(max-width:800px)').addEventListener('change',()=>document.body.classList.remove('drawer'));
